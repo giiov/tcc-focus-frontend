@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { MessageCircle } from "lucide-react";
 import { chamarApi } from "../lib/api";
 
 const TAMANHO_PAGINA = 20;
@@ -23,6 +25,9 @@ function Historico() {
   const [carregandoMais, setCarregandoMais] = useState(false);
   const [temMais, setTemMais] = useState(false);
   const [erro, setErro] = useState("");
+  //id da conversão que está virando conversa (trava o botão enquanto a api responde)
+  const [criandoId, setCriandoId] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let ativo = true;
@@ -75,6 +80,26 @@ function Historico() {
     }
   }
 
+  //cria uma conversa vinculada à conversão e abre a Ada já nela
+  async function conversarComAda(item) {
+    if (criandoId) return;
+
+    setCriandoId(item.id);
+    setErro("");
+
+    try {
+      const conversa = await chamarApi("/conversas", {
+        method: "POST",
+        json: { conversao_id: item.id },
+      });
+      //o id vai junto na navegação: a página da Ada sabe qual conversa abrir
+      navigate("/assistente", { state: { conversaId: conversa.id } });
+    } catch (falha) {
+      setErro(falha.message);
+      setCriandoId(null);
+    }
+  }
+
   async function limparTudo() {
     if (!window.confirm("Apagar todo o histórico de conversões?")) return;
 
@@ -95,9 +120,26 @@ function Historico() {
         <h1 className="pagina__titulo">Histórico</h1>
 
         {itens.length > 0 && (
-          <button type="button" className="historico__apagar" onClick={limparTudo}>
-            Limpar histórico
-          </button>
+          <div className="historico__acoes">
+            <button
+              type="button"
+              className="historico__conversar"
+              onClick={() => conversarComAda(item)}
+              disabled={!item.tem_arquivo || Boolean(criandoId)}
+              title={
+                item.tem_arquivo
+                  ? "Abrir uma conversa com a Ada sobre este arquivo"
+                  : "O arquivo desta conversão não foi guardado (ela é anterior a este recurso)"
+              }
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              {criandoId === item.id ? "Abrindo..." : "Conversar com a Ada"}
+            </button>
+
+            <button type="button" className="historico__apagar" onClick={() => apagar(item)}>
+              Apagar
+            </button>
+          </div>
         )}
       </div>
 

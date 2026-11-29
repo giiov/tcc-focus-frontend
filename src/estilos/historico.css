@@ -22,7 +22,8 @@
 
 .historico__item strong {
   font-size: 0.95rem;
-  word-break: break-all; /* nomes de arquivo longos não estouram o cartão */
+  word-break: break-all;
+  /* nomes de arquivo longos não estouram o cartão */
 }
 
 .historico__data {
@@ -48,12 +49,52 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--cor-texto);
-  background: rgba(152, 51, 175, 0.35); /* --cor-primaria com transparência */
+  background: rgba(152, 51, 175, 0.35);
+  /* --cor-primaria com transparência */
 }
 
 @media (max-width: 600px) {
   .historico__item {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ---------- ações de cada item (conversar e apagar) ---------- */
+
+.historico__acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.historico__conversar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(178, 74, 130, 0.5);
+  border-radius: 9999px;
+  background: rgba(152, 51, 175, 0.2);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.historico__conversar:hover:not(:disabled) {
+  background: rgba(152, 51, 175, 0.4);
+}
+
+.historico__conversar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .historico__acoes {
+    flex-wrap: wrap;
   }
 }

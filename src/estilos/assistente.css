@@ -505,3 +505,11 @@
     padding: 0.4rem;
   }
 }
+
+/* clipe que marca, na lista lateral, as conversas criadas a partir de um arquivo */
+.ada__clipe {
+  display: inline-block;
+  margin-right: 0.35rem;
+  vertical-align: -2px;
+  opacity: 0.75;
+}
