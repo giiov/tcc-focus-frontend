@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Trash2 } from "lucide-react";
 import { chamarApi } from "../lib/api";
 
 const TAMANHO_PAGINA = 20;
@@ -120,26 +120,10 @@ function Historico() {
         <h1 className="pagina__titulo">Histórico</h1>
 
         {itens.length > 0 && (
-          <div className="historico__acoes">
-            <button
-              type="button"
-              className="historico__conversar"
-              onClick={() => conversarComAda(item)}
-              disabled={!item.tem_arquivo || Boolean(criandoId)}
-              title={
-                item.tem_arquivo
-                  ? "Abrir uma conversa com a Ada sobre este arquivo"
-                  : "O arquivo desta conversão não foi guardado (ela é anterior a este recurso)"
-              }
-            >
-              <MessageCircle size={15} aria-hidden="true" />
-              {criandoId === item.id ? "Abrindo..." : "Conversar com a Ada"}
-            </button>
-
-            <button type="button" className="historico__apagar" onClick={() => apagar(item)}>
-              Apagar
-            </button>
-          </div>
+          <button type="button" className="historico__limpar" onClick={limparTudo}>
+            <Trash2 size={15} aria-hidden="true" />
+            Limpar histórico
+          </button>
         )}
       </div>
 
@@ -172,9 +156,32 @@ function Historico() {
                 </ul>
               </div>
 
-              <button type="button" className="historico__apagar" onClick={() => apagar(item)}>
-                Apagar
-              </button>
+              <div className="historico__acoes">
+                <button
+                  type="button"
+                  className="historico__conversar"
+                  onClick={() => conversarComAda(item)}
+                  disabled={!item.tem_arquivo || Boolean(criandoId)}
+                  title={
+                    item.tem_arquivo
+                      ? "Abrir uma conversa com a Ada sobre este arquivo"
+                      : "O arquivo desta conversão não foi guardado (ela é anterior a este recurso)"
+                  }
+                >
+                  <MessageCircle size={15} aria-hidden="true" />
+                  {criandoId === item.id ? "Abrindo..." : "Conversar com a Ada"}
+                </button>
+
+                <button
+                  type="button"
+                  className="historico__apagar"
+                  onClick={() => apagar(item)}
+                  aria-label={`Apagar ${item.nome_arquivo}`}
+                  title="Apagar do histórico"
+                >
+                  <Trash2 size={16} aria-hidden="true" />
+                </button>
+              </div>
             </li>
           ))}
         </ul>
