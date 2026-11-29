@@ -2,6 +2,7 @@
 
 .pref {
   max-width: 760px;
+  margin-top: 2rem;
 }
 
 .pref__secoes {
@@ -18,7 +19,7 @@
   gap: 1.25rem;
 }
 
-.pref__cartao h2 {
+.pref__cartao h3 {
   margin: 0;
 }
 

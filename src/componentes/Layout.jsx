@@ -10,8 +10,7 @@ import {
   PanelLeftOpen,
   Sparkles,
   Table,
-  UserCircle,
-  SlidersHorizontal
+  UserCircle
 } from "lucide-react";
 import Logo from "./Logo";
 import { supabase } from "../lib/supabase";
@@ -24,7 +23,6 @@ const ITENS = [
   { caminho: "/graficos", rotulo: "Gráficos", Icone: ChartColumn },
   { caminho: "/historico", rotulo: "Histórico", Icone: History },
   { caminho: "/assistente", rotulo: "Assistente", Icone: Sparkles },
-  { caminho: "/preferencias", rotulo: "Preferências", Icone: SlidersHorizontal },
   { caminho: "/sobre", rotulo: "Sobre", Icone: Info },
 ];
 
