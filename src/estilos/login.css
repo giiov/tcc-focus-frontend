@@ -218,6 +218,10 @@
   color: var(--cor-destaque);
 }
 
+.login__senha-esquecida {
+  margin: 0;
+}
+
 /* no celular/tablet centraliza tudo */
 @media (max-width: 880px) {
   .login__container {

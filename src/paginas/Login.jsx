@@ -140,6 +140,14 @@ function Login() {
                 />
               </div>
 
+              {!criando && (
+                <p className="dica login__senha-esquecida">
+                  <button type="button" className="login__alternar">
+                    Esqueceu a senha?
+                  </button>
+                </p>
+              )}
+
               {erro && (
                 <p className="erro" role="alert">
                   {erro}
