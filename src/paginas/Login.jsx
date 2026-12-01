@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import FundoQuadrados from "../componentes/FundoQuadrados";
 import Logo from "../componentes/Logo";
@@ -34,6 +34,12 @@ function Login() {
   const { usuario, carregando } = useAuth();
 
   const criando = modo === "criar";
+
+  useEffect(() => {
+    document.title = criando
+      ? "Criar conta | FOCUS Multi-Cloud"
+      : "Entrar | FOCUS Multi-Cloud";
+  }, [criando]);
 
   function alternarModo() {
     setModo(criando ? "entrar" : "criar");
@@ -92,7 +98,7 @@ function Login() {
   if (usuario) return <Navigate to="/app" replace />;
 
   return (
-    <div className="login">
+    <main className="login">
       <FundoQuadrados />
 
       <div className="login__container">
@@ -173,7 +179,7 @@ function Login() {
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 }
 

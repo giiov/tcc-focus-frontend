@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Link, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
 import {
   ChartColumn,
   History,
@@ -26,10 +26,26 @@ const ITENS = [
   { caminho: "/sobre", rotulo: "Sobre", Icone: Info },
 ];
 
+const TITULOS_PAGINA = {
+  "/app": "Início",
+  "/dados": "Dados",
+  "/graficos": "Gráficos",
+  "/historico": "Histórico",
+  "/assistente": "Ada",
+  "/sobre": "Sobre",
+  "/perfil": "Perfil",
+};
+
 //o layout é a moldura das páginas internas: sidebar fixa + a página atual ao lado
 function Layout() {
   //recolhida guarda se a sidebar mostra só os ícones
   const [recolhida, setRecolhida] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const titulo = TITULOS_PAGINA[pathname];
+    document.title = titulo ? `${titulo} | FOCUS Multi-Cloud` : "FOCUS Multi-Cloud";
+  }, [pathname]);
 
   //encerra a sessão só neste navegador; o contexto percebe a mudança e a RotaProtegida
   //manda para o /login sozinha
@@ -39,6 +55,9 @@ function Layout() {
 
   return (
     <div className={recolhida ? "layout layout--recolhido" : "layout"}>
+      <a href="#conteudo-principal" className="pular-conteudo">
+        Pular para o conteúdo principal
+      </a>
       <aside className="sidebar">
         <Logo compacto={recolhida} />
 
@@ -67,8 +86,11 @@ function Layout() {
 
         <div className="sidebar__rodape">
           <button
+            type="button"
             className="menu__item"
             onClick={() => setRecolhida(!recolhida)}
+            aria-expanded={!recolhida}
+            aria-label={recolhida ? "Expandir menu" : "Recolher menu"}
             title={recolhida ? "Expandir menu" : "Recolher menu"}
           >
             <span className="menu__quadrado">
@@ -81,7 +103,7 @@ function Layout() {
             <span className="menu__rotulo">{recolhida ? "Expandir menu" : "Recolher menu"}</span>
           </button>
 
-          <button className="menu__item" onClick={sair} aria-label="Sair" title="Sair">
+          <button type="button" className="menu__item" onClick={sair} aria-label="Sair" title="Sair">
             <span className="menu__quadrado">
               <LogOut size={20} aria-hidden="true" />
             </span>
@@ -92,7 +114,7 @@ function Layout() {
 
       {/*o conteúdo tem um cabeçalho com o ícone de perfil flutuando no canto superior direito
           e abaixo o Outlet que renderiza a página atual (Início, Dados, Gráficos...)*/}
-      <main className="conteudo">
+      <main id="conteudo-principal" className="conteudo" tabIndex={-1}>
         <div className="conteudo__cabecalho">
           <Link
             to="/perfil"
@@ -100,7 +122,7 @@ function Layout() {
             aria-label="Ir para o perfil"
             title="Perfil"
           >
-            <UserCircle size={28} />
+            <UserCircle size={28} aria-hidden="true" />
             <span>Perfil</span>
           </Link>
         </div>

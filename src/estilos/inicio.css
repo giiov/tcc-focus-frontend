@@ -291,7 +291,7 @@
 .inicio__lista {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -303,13 +303,11 @@
   grid-template-columns: minmax(0, min(16rem, 45%)) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
-  padding: 0.3rem 0.4rem;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
   font-size: 0.78rem;
-}
-
-.inicio__par:hover {
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .inicio__par svg {
@@ -329,36 +327,50 @@
 
 .inicio__focus {
   font-weight: 600;
-}
-
-.inicio__colunas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.inicio__coluna {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9999px;
-  font-size: 0.74rem;
-  color: var(--cor-texto-suave);
-}
-
-/* coluna que saiu com dados: roxa e com o check */
-.inicio__coluna--ok {
-  border-color: rgba(152, 51, 175, 0.7);
-  background: rgba(152, 51, 175, 0.22);
   color: #ffffff;
 }
 
-/* coluna sem dados neste arquivo: apagada e tracejada */
+.inicio__colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.45rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio__coluna {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.15rem 0;
+  font-size: 0.78rem;
+}
+
+.inicio__coluna svg {
+  flex-shrink: 0;
+}
+
+.inicio__coluna span:not(.sr-only) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* coluna que saiu com dados: texto claro e check na cor de destaque */
+.inicio__coluna--ok {
+  color: #ffffff;
+}
+
+.inicio__coluna--ok svg {
+  color: var(--cor-destaque);
+}
+
+/* coluna sem dados neste arquivo: apagada e com X */
 .inicio__coluna--vazia {
-  border-style: dashed;
-  opacity: 0.55;
+  color: var(--cor-texto-suave);
+  opacity: 0.48;
 }
 
 /* o seletor mais longo é preciso porque ".cartao-vidro p" (tamanho 0.95rem) tem mais força que a classe sozinha */

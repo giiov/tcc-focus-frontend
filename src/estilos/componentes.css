@@ -188,13 +188,23 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .perfil__select:focus {
-  outline: none;
   border-color: var(--cor-primaria);
 }
 
 .perfil__select option {
   background-color: #2b124c;
   color: #e6c6db;
+}
+
+.perfil__grupo-provedores {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.perfil__grupo-provedores legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
 }
 
 /*container dos checkboxes de provedores*/

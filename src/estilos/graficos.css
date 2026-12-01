@@ -51,3 +51,49 @@
   font-weight: 700;
 }
 
+/* cabeçalho do cartão de gráfico com botão de informação */
+.grafico__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.grafico__cabecalho h2 {
+  margin: 0;
+}
+
+.grafico__info-botao {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.grafico__info-botao:hover,
+.grafico__info-botao[aria-expanded="true"] {
+  background: rgba(152, 51, 175, 0.35);
+  border-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.cartao-vidro .grafico__info-painel {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(178, 74, 130, 0.35);
+  background: rgba(25, 0, 25, 0.55);
+  color: var(--cor-texto);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+

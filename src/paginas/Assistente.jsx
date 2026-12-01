@@ -401,7 +401,7 @@ function Assistente() {
               aria-label="Nova conversa"
               title="Nova conversa"
             >
-              <Plus size={19} />
+              <Plus size={19} aria-hidden="true" />
             </button>
           </div>
 
@@ -411,7 +411,7 @@ function Assistente() {
             onClick={criarConversa}
             disabled={criando || carregando}
           >
-            <Plus size={17} />
+            <Plus size={17} aria-hidden="true" />
             Nova conversa
           </button>
 
@@ -465,7 +465,7 @@ function Assistente() {
                       aria-label="Salvar título"
                       title="Salvar"
                     >
-                      <Check size={16} />
+                      <Check size={16} aria-hidden="true" />
                     </button>
 
                     <button
@@ -474,7 +474,7 @@ function Assistente() {
                       aria-label="Cancelar edição"
                       title="Cancelar"
                     >
-                      <X size={16} />
+                      <X size={16} aria-hidden="true" />
                     </button>
                   </form>
                 ) : (
@@ -484,15 +484,19 @@ function Assistente() {
                       className="ada__item-titulo"
                       onClick={() => selecionarConversa(conversa)}
                       title={conversa.titulo}
+                      aria-current={conversaId === conversa.id ? "true" : undefined}
                       disabled={carregando}
                     >
                       <span>
                         {conversa.conversao_id && (
-                          <Paperclip
-                            size={13}
-                            className="ada__clipe"
-                            aria-label="Conversa com arquivo"
-                          />
+                          <>
+                            <Paperclip
+                              size={13}
+                              className="ada__clipe"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Conversa com arquivo: </span>
+                          </>
                         )}
                         {conversa.titulo}
                       </span>
@@ -506,7 +510,7 @@ function Assistente() {
                         title="Renomear"
                         disabled={Boolean(operacaoId)}
                       >
-                        <Pencil size={15} />
+                        <Pencil size={15} aria-hidden="true" />
                       </button>
 
                       <button
@@ -516,7 +520,7 @@ function Assistente() {
                         title="Excluir"
                         disabled={Boolean(operacaoId) || carregando}
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </>
@@ -544,6 +548,7 @@ function Assistente() {
             className="cartao-vidro ada__conversa"
             ref={conversaRef}
             aria-live="polite"
+            aria-busy={carregando || carregandoHistorico}
           >
             {carregandoHistorico && (
               <div className="ada__vazio">
@@ -581,13 +586,17 @@ function Assistente() {
             {mensagens.map((mensagem, i) =>
               mensagem.role === "user" ? (
                 <div key={i} className="ada__msg ada__msg--usuario">
-                  <div className="ada__balao">{mensagem.content}</div>
+                  <div className="ada__balao">
+                    <span className="sr-only">Você disse: </span>
+                    {mensagem.content}
+                  </div>
                 </div>
               ) : (
                 <div key={i} className="ada__msg ada__msg--ada">
                   <AdaMascote />
 
                   <div className="ada__balao">
+                    <span className="sr-only">Ada respondeu: </span>
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {mensagem.content}
                     </ReactMarkdown>

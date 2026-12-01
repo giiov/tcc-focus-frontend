@@ -38,21 +38,18 @@ const PASSOS = [
 const CRIADORES = [
   {
     nome: "Antonella Prucoli",
-    funcao: "-",
-    linkedin: "https://www.linkedin.com/in/usuario-um",
-    github: "https://github.com/usuario-um",
+    linkedin: "https://www.linkedin.com/in/antonella-cobianchi-505710370/",
+    github: "https://github.com/antonellapruc31",
   },
   {
     nome: "Bruno Holanda",
-    funcao: "-",
-    linkedin: "https://www.linkedin.com/in/usuario-dois",
-    github: "https://github.com/usuario-dois",
+    linkedin: "https://www.linkedin.com/in/bhb-holanda/",
+    github: "https://github.com/brunohlnd",
   },
   {
     nome: "Giovana Hermelinda",
-    funcao: "-",
-    linkedin: "https://www.linkedin.com/in/usuario-tres",
-    github: "https://github.com/usuario-tres",
+    linkedin: "https://www.linkedin.com/in/giocipulo/",
+    github: "https://github.com/giiov",
   },
 ];
 
@@ -137,7 +134,6 @@ function Sobre() {
               </div>
               <div className="criador__info">
                 <strong className="criador__nome">{pessoa.nome}</strong>
-                <span className="criador__funcao">{pessoa.funcao}</span>
               </div>
               <div className="criador__links">
                 {pessoa.linkedin && (

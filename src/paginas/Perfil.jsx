@@ -8,7 +8,6 @@ const PADRAO = {
   altoContraste: false,
   tamanhoFonte: "padrao",
   espacamento: "padrao",
-  leitorDeTela: false,
   graficosAcessiveis: false,
   ampliacao: "100",
 };
@@ -175,8 +174,12 @@ function Perfil() {
       <div className="cartao-vidro">
         {/*e-mail da conta, apenas informativo*/}
         <div className="perfil__campo">
-          <label className="perfil__rotulo">E-mail</label>
-          <p className="perfil__valor">{usuario?.email}</p>
+          <span className="perfil__rotulo" id="perfil-email-rotulo">
+            E-mail
+          </span>
+          <p className="perfil__valor" aria-labelledby="perfil-email-rotulo">
+            {usuario?.email}
+          </p>
         </div>
 
         <form onSubmit={salvar}>
@@ -201,10 +204,10 @@ function Perfil() {
           </div>
 
           {/*seleção dos provedores de nuvem (múltiplos)*/}
-          <div className="perfil__campo">
-            <label className="perfil__rotulo">
+          <fieldset className="perfil__campo perfil__grupo-provedores">
+            <legend className="perfil__rotulo">
               Provedores que você trabalha
-            </label>
+            </legend>
             <div className="perfil__provedores">
               {PROVEDORES_DISPONIVEIS.map((p) => (
                 <label key={p} className="perfil__provedor">
@@ -217,7 +220,7 @@ function Perfil() {
                 </label>
               ))}
             </div>
-          </div>
+          </fieldset>
 
           {/*mensagens de erro e sucesso*/}
           {erro && (
@@ -292,13 +295,6 @@ function Perfil() {
 
           <div className="cartao-vidro pref__cartao">
             <h3>Leitura e navegação</h3>
-            <Interruptor
-              id="leitor-de-tela"
-              legenda="Otimizar para leitores de tela"
-              descricao="Acrescenta descrições e avisos falados para quem usa leitor de tela."
-              marcado={preferencias.leitorDeTela}
-              aoMudar={(valor) => atualizarPreferencia("leitorDeTela", valor)}
-            />
             <Interruptor
               id="graficos-acessiveis"
               legenda="Gráficos acessíveis"

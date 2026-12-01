@@ -1,3 +1,5 @@
+import { useId, useState } from "react";
+import { Info } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -78,11 +80,65 @@ function encurtarNomeRecurso(nome) {
 
 //cartão padrão de gráfico: se não houver dados suficientes, mostra um aviso em vez de um gráfico vazio
 //"minimo" é quantos pontos o gráfico precisa para fazer sentido (área precisa de 2 dias, radar de 3 tags)
-function CartaoGrafico({ titulo, dados, minimo = 1, classe = "", children }) {
+function CartaoGrafico({ titulo, info, dados, moeda, minimo = 1, classe = "", children }) {
+  const [infoAberta, setInfoAberta] = useState(false);
+  const infoId = useId();
+
+  function aoPressionarTecla(evento) {
+    if (evento.key === "Escape" && infoAberta) {
+      setInfoAberta(false);
+    }
+  }
+
   return (
-    <div className={`cartao-vidro ${classe}`}>
-      <h2>{titulo}</h2>
-      {dados.length >= minimo ? children : <p className="dica">Sem dados suficientes neste arquivo para este gráfico.</p>}
+    <div className={`cartao-vidro ${classe}`} onKeyDown={aoPressionarTecla}>
+      <div className="grafico__cabecalho">
+        <h2>{titulo}</h2>
+        {info && (
+          <button
+            type="button"
+            className="grafico__info-botao"
+            aria-expanded={infoAberta}
+            aria-controls={infoId}
+            aria-label={`O que mostra o gráfico ${titulo}`}
+            title="O que mostra este gráfico?"
+            onClick={() => setInfoAberta((aberta) => !aberta)}
+          >
+            <Info size={15} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {info && infoAberta && (
+        <p id={infoId} className="grafico__info-painel">
+          {info}
+        </p>
+      )}
+
+      {dados.length >= minimo ? (
+        <>
+          <div aria-hidden="true">{children}</div>
+          <table className="sr-only">
+            <caption>{titulo}: dados do gráfico</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Custo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dados.map((item, i) => (
+                <tr key={i}>
+                  <td>{item.nomeCompleto || item.nome || item.name}</td>
+                  <td>{formatar(item.valor, moeda)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <p className="dica">Sem dados suficientes neste arquivo para este gráfico.</p>
+      )}
     </div>
   );
 }
@@ -222,7 +278,13 @@ function Graficos({ resultado }) {
 
       <div className="graficos__grade">
         {/*1. barras verticais: custo por serviço (o que você já tinha)*/}
-        <CartaoGrafico titulo="Custo por serviço" dados={porServico} classe="graficos__largo">
+        <CartaoGrafico
+          titulo="Custo por serviço"
+          info="Mostra quanto cada serviço de nuvem custou no período. Ajuda a identificar rapidamente quais serviços concentram a maior parte dos gastos para priorizar análises e otimizações."
+          dados={porServico}
+          moeda={r?.moeda}
+          classe="graficos__largo"
+        >
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={porServico} margin={{ top: 15, right: 20, left: 15, bottom: 20 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.15)" />
@@ -235,7 +297,14 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*2. área com degradê: evolução por dia (precisa de pelo menos 2 dias para formar uma linha)*/}
-        <CartaoGrafico titulo="Custo por dia" dados={porDia} minimo={2} classe="graficos__largo">
+        <CartaoGrafico
+          titulo="Custo por dia"
+          info="Exibe a evolução diária dos custos ao longo do tempo. Ajuda a detectar picos inesperados, mudanças de consumo ou o impacto de alterações feitas no ambiente."
+          dados={porDia}
+          moeda={r?.moeda}
+          minimo={2}
+          classe="graficos__largo"
+        >
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={porDia} margin={{ top: 15, right: 20, left: 15, bottom: 10 }}>
               {/*defs guarda o degradê; o Area o usa pelo id com fill="url(#degrade)"*/}
@@ -256,7 +325,12 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*3. rosca: proporção por categoria (é um PieChart com innerRadius, o "buraco" do meio)*/}
-        <CartaoGrafico titulo="Custo por categoria de serviço" dados={porCategoria}>
+        <CartaoGrafico
+          titulo="Custo por categoria de serviço"
+          info="Agrupa os gastos por categoria (como computação, armazenamento ou rede) no padrão FOCUS. Facilita entender qual tipo de infraestrutura pesa mais no orçamento entre diferentes provedores."
+          dados={porCategoria}
+          moeda={r?.moeda}
+        >
           <ResponsiveContainer width="100%" height={320}>
             <PieChart margin={{ top: 10, bottom: 20 }}>
               <Pie
@@ -290,7 +364,12 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*4. barras horizontais: tipo de cobrança; créditos (negativos) ficam em rosa*/}
-        <CartaoGrafico titulo="Custo por tipo de cobrança" dados={porCobranca}>
+        <CartaoGrafico
+          titulo="Custo por tipo de cobrança"
+          info="Separa os valores pela natureza da cobrança (uso, compras de compromisso, impostos e créditos/descontos). Ajuda a diferenciar o consumo real de ajustes financeiros e descontos."
+          dados={porCobranca}
+          moeda={r?.moeda}
+        >
           <ResponsiveContainer width="100%" height={320}>
             {/*layout="vertical" é o que deita as barras; por isso o XAxis vira número e o YAxis vira categoria*/}
             <BarChart data={porCobranca} layout="vertical" margin={{ top: 15, right: 30, left: 15, bottom: 15 }}>
@@ -308,7 +387,13 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*5. funil: do preço de tabela até o valor efetivamente pago*/}
-        <CartaoGrafico titulo="Preço de lista até o valor efetivo" dados={funil} minimo={2}>
+        <CartaoGrafico
+          titulo="Preço de lista até o valor efetivo"
+          info="Compara o preço cheio de tabela com o valor contratado, faturado e efetivo. Mostra o quanto descontos, contratos e compromissos reduziram o custo final."
+          dados={funil}
+          moeda={r?.moeda}
+          minimo={2}
+        >
           <ResponsiveContainer width="100%" height={320}>
             <FunnelChart margin={{ top: 20, right: 150, bottom: 20, left: 20 }}>
               <Tooltip {...propsTooltip} />
@@ -322,7 +407,13 @@ function Graficos({ resultado }) {
 
         {/*6. treemap: cada retângulo é um tipo de recurso, e o tamanho é proporcional ao gasto*/}
         {/*minimo={2}: com um retângulo só o treemap vira um bloco gigante, então pedimos pelo menos 2*/}
-        <CartaoGrafico titulo="Custo por tipo de recurso" dados={tiposTreemap} minimo={2}>
+        <CartaoGrafico
+          titulo="Custo por tipo de recurso"
+          info="Apresenta a proporção de gastos por tipo específico de recurso (como máquinas virtuais, bancos ou volumes). Ajuda a localizar quais tipos de recurso geram mais despesa."
+          dados={tiposTreemap}
+          moeda={r?.moeda}
+          minimo={2}
+        >
           <ResponsiveContainer width="100%" height={360}>
             <Treemap data={tiposTreemap} dataKey="valor" content={<CelulaTreemap />}>
               <Tooltip {...propsTooltip} />
@@ -331,7 +422,12 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*7. barras radiais: os 5 recursos mais caros*/}
-        <CartaoGrafico titulo="Top 5 recursos mais caros" dados={recursos}>
+        <CartaoGrafico
+          titulo="Top 5 recursos mais caros"
+          info="Lista os cinco recursos individuais com maior custo no arquivo. É útil para investigar instâncias ou recursos específicos que estão puxando a fatura para cima."
+          dados={recursos}
+          moeda={r?.moeda}
+        >
           <ResponsiveContainer width="100%" height={320}>
             <RadialBarChart cx="28%" cy="50%" innerRadius="20%" outerRadius="85%" barSize={12} data={recursos}>
               <RadialBar dataKey="valor" background={{ fill: "rgba(255,255,255,0.08)" }} cornerRadius={6} />
@@ -380,7 +476,13 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*8. radar: gasto por valor de tag; com menos de 3 tags o radar vira uma linha reta, então exigimos 3*/}
-        <CartaoGrafico titulo={`Custo por tag${g.custo_por_tag ? ` (${g.custo_por_tag.chave})` : ""}`} dados={porTag} minimo={3}>
+        <CartaoGrafico
+          titulo={`Custo por tag${g.custo_por_tag ? ` (${g.custo_por_tag.chave})` : ""}`}
+          info="Mostra a distribuição dos custos pelos valores de uma tag de alocação (como projeto, ambiente ou equipe). Ajuda no rateio de gastos e na visibilidade financeira entre áreas."
+          dados={porTag}
+          moeda={r?.moeda}
+          minimo={3}
+        >
           <ResponsiveContainer width="100%" height={320}>
             <RadarChart data={porTag} outerRadius="65%" margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
               <PolarGrid stroke="rgba(255,255,255,0.25)" />

@@ -285,28 +285,6 @@
   color: var(--cor-texto-suave);
 }
 
-.inicio__colunas {
-  gap: 0.45rem 0.9rem;
-}
-
-.inicio__coluna {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.inicio__coluna--ok {
-  border: 0;
-  background: transparent;
-  color: #c7edd8;
-}
-
-.inicio__coluna--vazia {
-  border: 0;
-  opacity: 0.62;
-}
-
 .sobre__chips {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));

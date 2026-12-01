@@ -133,7 +133,11 @@ function Historico() {
         </p>
       )}
 
-      {carregando && <p className="dica">Carregando...</p>}
+      {carregando && (
+        <p className="dica" role="status">
+          Carregando...
+        </p>
+      )}
 
       {!carregando && !erro && itens.length === 0 && (
         <p className="dica">
@@ -162,6 +166,11 @@ function Historico() {
                   className="historico__conversar"
                   onClick={() => conversarComAda(item)}
                   disabled={!item.tem_arquivo || Boolean(criandoId)}
+                  aria-label={
+                    item.tem_arquivo
+                      ? `Conversar com a Ada sobre ${item.nome_arquivo}`
+                      : `Conversar com a Ada sobre ${item.nome_arquivo} (indisponível: o arquivo desta conversão não foi guardado)`
+                  }
                   title={
                     item.tem_arquivo
                       ? "Abrir uma conversa com a Ada sobre este arquivo"
