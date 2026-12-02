@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Logo from "./Logo";
 import { supabase } from "../lib/supabase";
+import { useAplicarAparencia } from "../contexto/PreferenciasContext";
 
 //cada item do menu vira um link; guardar em lista evita repetir o mesmo bloco seis vezes
 //"Icone" começa com letra maiúscula porque o react só trata como componente nomes assim
@@ -38,6 +39,9 @@ const TITULOS_PAGINA = {
 
 //o layout é a moldura das páginas internas: sidebar fixa + a página atual ao lado
 function Layout() {
+  //liga na tag <html> o tema escolhido nas Preferências
+  useAplicarAparencia();
+
   //recolhida guarda se a sidebar mostra só os ícones
   const [recolhida, setRecolhida] = useState(false);
   const { pathname } = useLocation();

@@ -11,7 +11,7 @@ html {
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(152, 51, 175, 0.55) rgba(255, 255, 255, 0.04);
+    scrollbar-color: rgba(152, 51, 175, 0.55) rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
   }
 }
 
@@ -21,7 +21,7 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
   border-radius: 9999px;
 }
 

@@ -38,7 +38,7 @@ const propsTooltip = {
   contentStyle: estiloTooltip,
   itemStyle: { color: "#ffffff" },
   labelStyle: { color: "#ffffff" },
-  cursor: { fill: "rgba(255,255,255,0.08)" },
+  cursor: { fill: "var(--grafico-fundo)" },
   formatter: (valor) => [formatar(Number(valor) || 0), "Custo"],
 };
 
@@ -287,9 +287,9 @@ function Graficos({ resultado }) {
         >
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={porServico} margin={{ top: 15, right: 20, left: 15, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.15)" />
-              <XAxis dataKey="nome" stroke="#ffffff" interval={0} angle={-23} textAnchor="end" height={90} tick={{ fill: "#ffffff", fontSize: 11 }} />
-              <YAxis stroke="#ffffff" width={80} tick={{ fill: "#ffffff", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
+              <XAxis dataKey="nome" stroke="var(--cor-texto)" interval={0} angle={-23} textAnchor="end" height={90} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
+              <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
               <Tooltip {...propsTooltip} />
               <Bar dataKey="valor" name="Custo" fill="#a63fb8" maxBarSize={48} radius={[6, 6, 0, 0]} />
             </BarChart>
@@ -314,9 +314,9 @@ function Graficos({ resultado }) {
                   <stop offset="95%" stopColor="#a63fb8" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.15)" />
-              <XAxis dataKey="nome" stroke="#ffffff" tick={{ fill: "#ffffff", fontSize: 11 }} />
-              <YAxis stroke="#ffffff" width={80} tick={{ fill: "#ffffff", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
+              <XAxis dataKey="nome" stroke="var(--cor-texto)" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
+              <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
               <Tooltip {...propsTooltip} />
               {/*monotone deixa a linha curva e suave, em vez de pontiaguda*/}
               <Area type="monotone" dataKey="valor" name="Custo" stroke="#d37be0" strokeWidth={2} fill="url(#degrade)" />
@@ -354,7 +354,7 @@ function Graficos({ resultado }) {
                 align="center"
                 iconSize={10}
                 wrapperStyle={{
-                  color: "#ffffff",
+                  color: "var(--cor-texto)",
                   fontSize: "12px",
                   paddingTop: "10px",
                 }}
@@ -373,9 +373,9 @@ function Graficos({ resultado }) {
           <ResponsiveContainer width="100%" height={320}>
             {/*layout="vertical" é o que deita as barras; por isso o XAxis vira número e o YAxis vira categoria*/}
             <BarChart data={porCobranca} layout="vertical" margin={{ top: 15, right: 30, left: 15, bottom: 15 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.15)" />
-              <XAxis type="number" stroke="#ffffff" tick={{ fill: "#ffffff", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
-              <YAxis type="category" dataKey="nome" stroke="#ffffff" width={110} tick={{ fill: "#ffffff", fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
+              <XAxis type="number" stroke="var(--cor-texto)" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
+              <YAxis type="category" dataKey="nome" stroke="var(--cor-texto)" width={110} tick={{ fill: "var(--cor-texto)", fontSize: 12 }} />
               <Tooltip {...propsTooltip} />
               <Bar dataKey="valor" name="Custo" maxBarSize={36} radius={[0, 6, 6, 0]}>
                 {porCobranca.map((d, i) => (
@@ -399,7 +399,7 @@ function Graficos({ resultado }) {
               <Tooltip {...propsTooltip} />
               <Funnel dataKey="valor" nameKey="nome" data={funil} neckWidth={60} isAnimationActive>
                 {/*LabelList escreve o nome dentro de cada fatia do funil*/}
-                <LabelList position="right" dataKey="rotulo" fill="#ffffff" stroke="none" style={{ fontSize: "12px", fontWeight: 500 }} />
+                <LabelList position="right" dataKey="rotulo" fill="var(--cor-texto)" stroke="none" style={{ fontSize: "12px", fontWeight: 500 }} />
               </Funnel>
             </FunnelChart>
           </ResponsiveContainer>
@@ -430,7 +430,7 @@ function Graficos({ resultado }) {
         >
           <ResponsiveContainer width="100%" height={320}>
             <RadialBarChart cx="28%" cy="50%" innerRadius="20%" outerRadius="85%" barSize={12} data={recursos}>
-              <RadialBar dataKey="valor" background={{ fill: "rgba(255,255,255,0.08)" }} cornerRadius={6} />
+              <RadialBar dataKey="valor" background={{ fill: "var(--grafico-fundo)" }} cornerRadius={6} />
               <Tooltip
                 {...propsTooltip}
                 formatter={(valor, _name, entry) => [
@@ -444,7 +444,7 @@ function Graficos({ resultado }) {
                 align="right"
                 iconSize={10}
                 wrapperStyle={{
-                  color: "#ffffff",
+                  color: "var(--cor-texto)",
                   fontSize: "12px",
                   lineHeight: "22px",
                   maxWidth: "52%",
@@ -457,7 +457,7 @@ function Graficos({ resultado }) {
                     <span
                       title={`${completo} (${valorFormatado})`}
                       style={{
-                        color: "#ffffff",
+                        color: "var(--cor-texto)",
                         display: "inline-block",
                         maxWidth: "160px",
                         overflow: "hidden",
@@ -485,8 +485,8 @@ function Graficos({ resultado }) {
         >
           <ResponsiveContainer width="100%" height={320}>
             <RadarChart data={porTag} outerRadius="65%" margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
-              <PolarGrid stroke="rgba(255,255,255,0.25)" />
-              <PolarAngleAxis dataKey="nome" tick={{ fill: "#ffffff", fontSize: 11 }} />
+              <PolarGrid stroke="var(--grafico-grade)" />
+              <PolarAngleAxis dataKey="nome" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
               <Tooltip {...propsTooltip} />
               <Radar dataKey="valor" name="Custo" stroke="#d37be0" fill="#a63fb8" fillOpacity={0.5} />
             </RadarChart>

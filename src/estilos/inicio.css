@@ -34,9 +34,9 @@
   gap: 0.4rem;
   padding: 1.5rem 1rem;
   text-align: center;
-  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  border: 1.5px dashed rgba(var(--vidro-rgb), calc(0.22 * var(--vidro-forca)));
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--vidro-rgb), calc(0.03 * var(--vidro-forca)));
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
@@ -72,9 +72,9 @@
   border-radius: 12px;
   color: #ffffff;
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.95), rgba(95, 45, 145, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 4px 14px rgba(152, 51, 175, 0.45);
 }
 
@@ -84,7 +84,7 @@
 }
 
 .inicio__zona-texto strong {
-  color: #ffffff;
+  color: var(--cor-texto-forte);
 }
 
 /* ---------- arquivo escolhido ---------- */
@@ -95,9 +95,9 @@
   gap: 0.6rem;
   min-width: 0;
   padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
 }
 
 .inicio__arquivo svg {
@@ -138,8 +138,8 @@
 }
 
 .inicio__remover:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  color: var(--cor-texto-forte);
 }
 
 /* ---------- formatos suportados ---------- */
@@ -162,9 +162,9 @@
 
 .inicio__chip {
   padding: 0.25rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.16 * var(--vidro-forca)));
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
   font-size: 0.8rem;
 }
 
@@ -182,8 +182,8 @@
 
 /* versão secundária do botão: vidro neutro, para o roxo ficar só na ação principal */
 .inicio__botao-vidro {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 1px rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
 }
 
 /* ---------- resumo da conversão ---------- */
@@ -227,9 +227,9 @@
 
 .inicio__numero {
   padding: 0.65rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
 }
 
 .inicio__numero-rotulo {
@@ -246,7 +246,7 @@
   font-size: 1.35rem;
   font-weight: 900;
   line-height: 1.4;
-  color: #ffffff;
+  color: var(--cor-texto-forte);
 }
 
 .inicio__numero-valor small {
@@ -275,7 +275,7 @@
 .inicio__painel {
   min-width: 0;
   padding: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.18);
 }
@@ -304,9 +304,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.38rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca)));
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--vidro-rgb), calc(0.025 * var(--vidro-forca)));
   font-size: 0.78rem;
 }
 
@@ -360,7 +360,7 @@
 
 /* coluna que saiu com dados: texto claro e check na cor de destaque */
 .inicio__coluna--ok {
-  color: #ffffff;
+  color: var(--cor-texto-forte);
 }
 
 .inicio__coluna--ok svg {

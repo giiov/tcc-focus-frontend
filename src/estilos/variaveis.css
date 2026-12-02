@@ -8,23 +8,67 @@
 }
 
 /* cores da paleta oficial, cada uma com um papel
-   ficam em variáveis para mudar uma cor em um lugar só */
+   ficam em variáveis para mudar uma cor em um lugar só
+   o que muda com o tema (claro/escuro) é só o valor das variáveis: o resto do CSS não precisa saber qual tema está ativo */
 :root {
-  --cor-fundo: #190019;
-  --cor-fundo-secundario: #2b124c;
+  /* cores da marca: iguais nos dois temas */
   --cor-roxo-medio: #5f2d91;
   --cor-primaria: #9833af;
   --cor-destaque: #b24a82;
-  --cor-texto: #e6c6db;
 
-  /* versões mais fracas do texto e da borda, feitas com transparência para combinar com qualquer fundo */
-  --cor-texto-suave: rgba(230, 198, 219, 0.7);
+  /* cores que mudam com o tema */
+  --cor-fundo: #190019;
+  --cor-fundo-secundario: #2b124c;
+  --cor-texto-forte: #ffffff;
   --cor-borda: rgba(95, 45, 145, 0.6);
 
   /* a paleta não tem vermelho, então o erro ganha uma cor própria para chamar atenção */
   --cor-erro: #ff6b8a;
 
+  /* o texto é guardado como três números (vermelho, verde, azul) para o CSS poder criar versões transparentes dele */
+  --texto-rgb: 230, 198, 219;
+  --cor-texto: rgb(var(--texto-rgb));
+  --cor-texto-suave: rgba(var(--texto-rgb), 0.7);
+
+  /* o "vidro" (cartões, sidebar, bordas) é uma tinta translúcida: branca no tema escuro
+     --vidro-forca multiplica a opacidade de toda essa tinta de uma vez */
+  --vidro-rgb: 255, 255, 255;
+  --vidro-forca: 1;
+
+  /* painéis e campos que no tema escuro são roxo bem escuro */
+  --painel-rgb: 43, 18, 76;
+  --profundo-rgb: 25, 0, 25;
+
+  /* grade e fundo de barra dos gráficos: acompanham a tinta do vidro */
+  --grafico-grade: rgba(var(--vidro-rgb), calc(0.15 * var(--vidro-forca)));
+  --grafico-fundo: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+
   --fonte-titulo: "Trap", "Inter", sans-serif;
   --fonte-texto: "Inter", sans-serif;
 }
 
+/* ---------- tema claro ---------- */
+
+/* o atributo data-tema="claro" é colocado na tag <html> pelo código (veja o PreferenciasContext)
+   as cores abaixo foram escolhidas para ter contraste mínimo de 4,5:1 entre texto e fundo (WCAG AA) */
+:root[data-tema="claro"] {
+  --cor-fundo: #f6eff8;
+  --cor-fundo-secundario: #ffffff;
+  --cor-texto-forte: #1a0a30;
+  --cor-borda: rgba(95, 45, 145, 0.35);
+  --cor-erro: #b3123f;
+
+  /* o roxo e o rosa da marca ficam um pouco mais escuros para o texto branco dos botões e os títulos roxos continuarem legíveis */
+  --cor-primaria: #8a2aa3;
+  --cor-destaque: #a03a72;
+
+  --texto-rgb: 43, 18, 76;
+
+  /* a tinta do vidro vira roxo escuro (em vez de branco) e fica um pouco mais forte, porque agora ela escurece o fundo */
+  --vidro-rgb: 43, 18, 76;
+  --vidro-forca: 1.3;
+
+  /* os painéis escuros viram painéis brancos translúcidos */
+  --painel-rgb: 255, 255, 255;
+  --profundo-rgb: 255, 255, 255;
+}

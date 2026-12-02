@@ -61,9 +61,9 @@
 .sobre__chip {
   padding: 0.35rem 0.8rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -92,15 +92,15 @@
   flex-direction: column;
   padding: 1.25rem 1rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   transition: transform 0.2s, background 0.2s, border-color 0.2s;
 }
 
 .passo-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+  border-color: rgba(var(--vidro-rgb), calc(0.25 * var(--vidro-forca)));
   transform: translateY(-2px);
 }
 
@@ -120,9 +120,9 @@
   font-weight: 900;
   font-size: 1rem;
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.95), rgba(95, 45, 145, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 4px 12px rgba(152, 51, 175, 0.4);
   color: #ffffff;
 }
@@ -131,7 +131,7 @@
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--cor-texto-forte);
 }
 
 .passo-card__desc {
@@ -170,9 +170,9 @@
   padding: 1.25rem 1rem;
   text-align: center;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
 }
 
 /* mesmo gradiente roxo do item ativo da sidebar */
@@ -186,10 +186,11 @@
   font-family: var(--fonte-titulo);
   font-weight: 900;
   font-size: 1.75rem;
+  color: #ffffff;
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.95), rgba(95, 45, 145, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 4px 14px rgba(152, 51, 175, 0.45);
 }
 
@@ -224,7 +225,7 @@
 
 .criador__link:hover {
   background: rgba(152, 51, 175, 0.35);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
 }
 
 @media (max-width: 900px) {

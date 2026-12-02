@@ -47,7 +47,7 @@
   display: block;
   margin-top: 6px;
   font-size: 1.4rem;
-  color: #ffffff;
+  color: var(--cor-texto-forte);
   font-weight: 700;
 }
 
@@ -72,8 +72,8 @@
   height: 28px;
   padding: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.22 * var(--vidro-forca)));
+  background: rgba(var(--vidro-rgb), calc(0.06 * var(--vidro-forca)));
   color: var(--cor-texto);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
@@ -91,7 +91,7 @@
   padding: 0.65rem 0.85rem;
   border-radius: 10px;
   border: 1px solid rgba(178, 74, 130, 0.35);
-  background: rgba(25, 0, 25, 0.55);
+  background: rgba(var(--profundo-rgb), 0.55);
   color: var(--cor-texto);
   font-size: 0.85rem;
   line-height: 1.5;

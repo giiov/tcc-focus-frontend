@@ -51,9 +51,9 @@
 .ada__sugestao {
   padding: 0.4rem 0.85rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   color: var(--cor-texto);
   font: inherit;
   font-size: 0.85rem;
@@ -62,7 +62,7 @@
 }
 
 .ada__sugestao:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
 }
 
 .ada__msg {
@@ -85,9 +85,9 @@
   border-radius: 14px;
   font-size: 0.95rem;
   line-height: 1.55;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   /* sem isso uma palavra muito longa (ou tabela) estica o balão para fora da tela */
   min-width: 0;
   overflow-wrap: anywhere;
@@ -95,7 +95,7 @@
 
 .ada__msg--usuario .ada__balao {
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.55), rgba(95, 45, 145, 0.45));
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(var(--vidro-rgb), calc(0.22 * var(--vidro-forca)));
 }
 
 /* só o balão do usuário usa pre-wrap, para manter as quebras de linha que ele digitou
@@ -121,7 +121,7 @@
 .ada__balao code {
   padding: 0.1rem 0.35rem;
   border-radius: 6px;
-  background: rgba(25, 0, 25, 0.45);
+  background: rgba(var(--profundo-rgb), 0.45);
   font-size: 0.85em;
 }
 
@@ -137,7 +137,7 @@
 .ada__balao th,
 .ada__balao td {
   padding: 0.3rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
   text-align: left;
 }
 
@@ -154,17 +154,17 @@
   resize: none;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.015) 45%,
-    rgba(255, 255, 255, 0.05) 100%
+    rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
+    rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
+    rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%
   );
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   color: var(--cor-texto);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
   border-radius: 14px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.35 * var(--vidro-forca))),
     0 4px 14px rgba(0, 0, 0, 0.25);
   font: inherit;
 }
@@ -175,9 +175,9 @@
 
 .ada__entrada:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 0 0 3px rgba(152, 51, 175, 0.35),
     0 4px 14px rgba(0, 0, 0, 0.25);
 }
@@ -190,10 +190,10 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.95), rgba(95, 45, 145, 0.85));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 4px 14px rgba(152, 51, 175, 0.45);
   color: var(--cor-texto);
   cursor: pointer;
@@ -239,7 +239,7 @@
   padding: 1rem;
   border: 1px solid var(--cor-borda);
   border-radius: 16px;
-  background: rgba(43, 18, 76, 0.58);
+  background: rgba(var(--painel-rgb), 0.58);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -269,7 +269,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   border-radius: 10px;
   background: rgba(152, 51, 175, 0.35);
   color: var(--cor-texto);
@@ -333,7 +333,7 @@
 }
 
 .ada__item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--vidro-rgb), calc(0.06 * var(--vidro-forca)));
 }
 
 .ada__item--ativo {
@@ -392,7 +392,7 @@
 
 .ada__item-acoes button:hover:not(:disabled),
 .ada__edicao button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   color: var(--cor-texto);
 }
 
@@ -419,7 +419,7 @@
   border: 1px solid var(--cor-roxo-medio);
   border-radius: 7px;
   outline: none;
-  background: rgba(25, 0, 25, 0.5);
+  background: rgba(var(--profundo-rgb), 0.5);
   color: var(--cor-texto);
   font: inherit;
   font-size: 0.8rem;

@@ -53,10 +53,10 @@
 
 .tabela td {
   color: var(--cor-texto-suave);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--vidro-rgb), calc(0.06 * var(--vidro-forca)));
 }
 
 .tabela tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
   color: var(--cor-texto);
 }

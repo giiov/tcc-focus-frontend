@@ -2,15 +2,7 @@ import { useEffect, useState } from "react";
 import { Check, Moon, Sun } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../contexto/AuthContext";
-
-const PADRAO = {
-  tema: "escuro",
-  altoContraste: false,
-  tamanhoFonte: "padrao",
-  espacamento: "padrao",
-  graficosAcessiveis: false,
-  ampliacao: "100",
-};
+import { usePreferencias } from "../contexto/PreferenciasContext";
 
 const OPCOES_TEMA = [
   { valor: "escuro", rotulo: "Escuro", Icone: Moon },
@@ -105,7 +97,8 @@ const CARGOS = [
 const PROVEDORES_DISPONIVEIS = ["AWS", "Azure", "GCP", "Oracle"];
 
 function Perfil() {
-  const [preferencias, setPreferencias] = useState(PADRAO);
+  //as preferências agora vêm do contexto (e ficam salvas no navegador)
+  const { preferencias, atualizar: atualizarPreferencia, restaurar } = usePreferencias();
 
   //cargo selecionado pelo usuário
   const [cargo, setCargo] = useState("");
@@ -137,10 +130,6 @@ function Perfil() {
         ? atual.filter((p) => p !== provedor)
         : [...atual, provedor]
     );
-  }
-
-  function atualizarPreferencia(chave, valor) {
-    setPreferencias((atuais) => ({ ...atuais, [chave]: valor }));
   }
 
   //envia as informações de perfil para o Supabase Auth
@@ -250,7 +239,7 @@ function Perfil() {
         </h2>
 
         <p className="dica" role="note">
-          Por enquanto estas opções são só visuais: elas ainda não mudam o site.
+          O tema já funciona. As demais opções ainda são só visuais.
         </p>
 
         <div className="pref__secoes">
@@ -315,7 +304,7 @@ function Perfil() {
           <button
             type="button"
             className="botao pref__restaurar"
-            onClick={() => setPreferencias(PADRAO)}
+            onClick={restaurar}
           >
             Restaurar padrão
           </button>

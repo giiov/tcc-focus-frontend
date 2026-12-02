@@ -20,9 +20,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--vidro-rgb), calc(0.06 * var(--vidro-forca)));
   color: var(--cor-texto);
   font: inherit;
   font-size: 0.85rem;
@@ -31,7 +31,7 @@
 }
 
 .historico__limpar:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   color: var(--cor-erro);
   border-color: var(--cor-erro);
 }
@@ -53,7 +53,7 @@
   gap: 1rem;
   padding: 0.8rem 1rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
   border: 1px solid var(--cor-borda);
 }
 
@@ -141,7 +141,7 @@
 }
 
 .historico__apagar:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   color: var(--cor-erro);
 }
 
