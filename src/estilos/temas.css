@@ -1,7 +1,24 @@
 /* ==========================================================================
-   Temas: ajustes que não cabem só em variáveis
+   Aparência e texto: ajustes que não cabem só em variáveis
    fica por último no index.css, para ganhar das regras das páginas
    ========================================================================== */
+
+/* ---------- tamanho da fonte ---------- */
+
+/* todos os tamanhos do site estão em rem, e 1rem é o tamanho da fonte da tag <html>
+   então mudar só essa linha muda o texto do site inteiro
+   é em porcentagem (e não em px) para respeitar o tamanho que a pessoa já configurou no navegador */
+:root[data-fonte="pequeno"] {
+  font-size: 87.5%;
+}
+
+:root[data-fonte="grande"] {
+  font-size: 112.5%;
+}
+
+:root[data-fonte="muito-grande"] {
+  font-size: 125%;
+}
 
 /* ---------- tema claro ---------- */
 

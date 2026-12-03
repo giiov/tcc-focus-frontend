@@ -11,7 +11,7 @@
 .sidebar {
   position: sticky;
   top: 12px;
-  width: 240px;
+  width: 15rem;
   height: calc(100vh - 24px);
   margin: 12px 0 12px 12px;
   flex-shrink: 0;
@@ -23,12 +23,10 @@
   /* isolation cria um contexto próprio, assim o brilho (::before) fica atrás dos itens sem vazar */
   isolation: isolate;
   /* o fundo é só um leve "leitoso" em degradê; quem faz o vidro é o blur + saturate + brightness */
-  background: linear-gradient(
-    135deg,
-    rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
-    rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
-    rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
+      rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
+      rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
@@ -145,7 +143,7 @@
    no celular a regra é a mesma, porque não há espaço para a sidebar aberta
    o padding lateral menor + justify-content: center deixam os quadradinhos centralizados no painel arredondado */
 .layout--recolhido .sidebar {
-  width: 72px;
+  width: 4.5rem;
   padding: 1.25rem 0.5rem;
 }
 
@@ -160,7 +158,7 @@
 
 @media (max-width: 700px) {
   .sidebar {
-    width: 72px;
+    width: 4.5rem;
     padding: 1.25rem 0.5rem;
   }
 
@@ -194,8 +192,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-width: 104px;
-  min-height: 44px;
+  min-width: 6.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.8rem;
   border-radius: 12px;
   border: 1px solid rgba(var(--texto-rgb), 0.22);

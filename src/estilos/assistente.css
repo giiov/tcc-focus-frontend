@@ -108,7 +108,7 @@
   margin: 0 0 0.5rem;
 }
 
-.ada__balao > :last-child {
+.ada__balao> :last-child {
   margin-bottom: 0;
 }
 
@@ -152,12 +152,10 @@
   flex: 1;
   padding: 0.7rem 0.9rem;
   resize: none;
-  background: linear-gradient(
-    135deg,
-    rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
-    rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
-    rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
+      rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
+      rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   color: var(--cor-texto);
@@ -223,8 +221,8 @@
 
 .ada__layout {
   display: grid;
-  /* a conversa ocupa o espaço que sobra e o histórico fica com 250px, do lado direito */
-  grid-template-columns: minmax(0, 1fr) 250px;
+  /* a conversa ocupa o espaço que sobra e o histórico fica com 15.625rem, do lado direito */
+  grid-template-columns: minmax(0, 1fr) 15.625rem;
   gap: 0.85rem;
   flex: 1;
   min-height: 0;
@@ -232,7 +230,8 @@
 
 /* painel lateral do histórico */
 .ada__historico {
-  order: 2; /* order maior = vai para o fim da linha, ou seja, para a direita (no HTML ele continua primeiro) */
+  order: 2;
+  /* order maior = vai para o fim da linha, ou seja, para a direita (no HTML ele continua primeiro) */
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -466,7 +465,8 @@
   }
 
   .ada__historico {
-    order: 0; /* no celular o histórico volta para o topo */
+    order: 0;
+    /* no celular o histórico volta para o topo */
     padding: 0.75rem;
   }
 
