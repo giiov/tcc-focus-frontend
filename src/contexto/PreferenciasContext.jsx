@@ -70,20 +70,24 @@ export function usePreferencias() {
   return contexto;
 }
 
-//coloca a aparência escolhida na tag <html>, que é onde o CSS procura (data-tema="claro")
+//coloca a aparência escolhida na tag <html>, que é onde o CSS procura (data-tema="claro", data-contraste="alto")
 //é chamado pelo Layout: assim ela só vale na área logada, e a landing e o login seguem no visual original
 //useLayoutEffect roda antes de o navegador desenhar a tela, então não há "piscada" do tema errado
 export function useAplicarAparencia() {
   const { preferencias } = usePreferencias();
-  const { tema } = preferencias;
+  const { tema, altoContraste } = preferencias;
 
   useLayoutEffect(() => {
     const raiz = document.documentElement;
     raiz.dataset.tema = tema;
 
-    //ao sair da área logada, o atributo é removido e o site volta ao visual original
+    //no contraste normal o atributo nem existe; só aparece quando a opção está ligada
+    if (altoContraste) raiz.dataset.contraste = "alto";
+
+    //ao sair da área logada, os atributos são removidos e o site volta ao visual original
     return () => {
       delete raiz.dataset.tema;
+      delete raiz.dataset.contraste;
     };
-  }, [tema]);
+  }, [tema, altoContraste]);
 }

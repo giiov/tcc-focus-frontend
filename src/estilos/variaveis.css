@@ -1,50 +1,56 @@
 /* fonte do título (a mesma do logo), copiada do projeto antigo
    font-display: swap mostra o texto com uma fonte reserva enquanto a Trap Black carrega, em vez de deixar a tela em branco */
 @font-face {
-  font-family: "Trap";
-  src: url("../assets/fonts/Trap-Black-900.otf") format("opentype");
-  font-weight: 900;
-  font-display: swap;
+   font-family: "Trap";
+   src: url("../assets/fonts/Trap-Black-900.otf") format("opentype");
+   font-weight: 900;
+   font-display: swap;
 }
 
 /* cores da paleta oficial, cada uma com um papel
    ficam em variáveis para mudar uma cor em um lugar só
    o que muda com o tema (claro/escuro) é só o valor das variáveis: o resto do CSS não precisa saber qual tema está ativo */
 :root {
-  /* cores da marca: iguais nos dois temas */
-  --cor-roxo-medio: #5f2d91;
-  --cor-primaria: #9833af;
-  --cor-destaque: #b24a82;
+   /* cores da marca: iguais nos dois temas */
+   --cor-roxo-medio: #5f2d91;
+   --cor-primaria: #9833af;
+   --cor-destaque: #b24a82;
 
-  /* cores que mudam com o tema */
-  --cor-fundo: #190019;
-  --cor-fundo-secundario: #2b124c;
-  --cor-texto-forte: #ffffff;
-  --cor-borda: rgba(95, 45, 145, 0.6);
+   /* cores que mudam com o tema */
+   --cor-fundo: #190019;
+   --cor-fundo-secundario: #2b124c;
+   --cor-texto-forte: #ffffff;
+   --cor-borda: rgba(95, 45, 145, 0.6);
 
-  /* a paleta não tem vermelho, então o erro ganha uma cor própria para chamar atenção */
-  --cor-erro: #ff6b8a;
+   /* a paleta não tem vermelho, então o erro ganha uma cor própria para chamar atenção */
+   --cor-erro: #ff6b8a;
 
-  /* o texto é guardado como três números (vermelho, verde, azul) para o CSS poder criar versões transparentes dele */
-  --texto-rgb: 230, 198, 219;
-  --cor-texto: rgb(var(--texto-rgb));
-  --cor-texto-suave: rgba(var(--texto-rgb), 0.7);
+   /* o texto é guardado como três números (vermelho, verde, azul) para o CSS poder criar versões transparentes dele */
+   --texto-rgb: 230, 198, 219;
+   --cor-texto: rgb(var(--texto-rgb));
+   --cor-texto-suave: rgba(var(--texto-rgb), 0.7);
 
-  /* o "vidro" (cartões, sidebar, bordas) é uma tinta translúcida: branca no tema escuro
+   /* o "vidro" (cartões, sidebar, bordas) é uma tinta translúcida: branca no tema escuro
      --vidro-forca multiplica a opacidade de toda essa tinta de uma vez */
-  --vidro-rgb: 255, 255, 255;
-  --vidro-forca: 1;
+   --vidro-rgb: 255, 255, 255;
+   --vidro-forca: 1;
 
-  /* painéis e campos que no tema escuro são roxo bem escuro */
-  --painel-rgb: 43, 18, 76;
-  --profundo-rgb: 25, 0, 25;
+   /* painéis e campos que no tema escuro são roxo bem escuro */
+   --painel-rgb: 43, 18, 76;
+   --profundo-rgb: 25, 0, 25;
 
-  /* grade e fundo de barra dos gráficos: acompanham a tinta do vidro */
-  --grafico-grade: rgba(var(--vidro-rgb), calc(0.15 * var(--vidro-forca)));
-  --grafico-fundo: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+   /* cor do contorno de foco (a linha que mostra qual elemento está selecionado pelo teclado) */
+   --cor-foco: var(--cor-destaque);
 
-  --fonte-titulo: "Trap", "Inter", sans-serif;
-  --fonte-texto: "Inter", sans-serif;
+   /* cor dos botões e marcações de fundo roxo sólido, que levam texto branco por cima */
+   --cor-preenchimento: #7a1f94;
+
+   /* grade e fundo de barra dos gráficos: acompanham a tinta do vidro */
+   --grafico-grade: rgba(var(--vidro-rgb), calc(0.15 * var(--vidro-forca)));
+   --grafico-fundo: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+
+   --fonte-titulo: "Trap", "Inter", sans-serif;
+   --fonte-texto: "Inter", sans-serif;
 }
 
 /* ---------- tema claro ---------- */
@@ -52,23 +58,67 @@
 /* o atributo data-tema="claro" é colocado na tag <html> pelo código (veja o PreferenciasContext)
    as cores abaixo foram escolhidas para ter contraste mínimo de 4,5:1 entre texto e fundo (WCAG AA) */
 :root[data-tema="claro"] {
-  --cor-fundo: #f6eff8;
-  --cor-fundo-secundario: #ffffff;
-  --cor-texto-forte: #1a0a30;
-  --cor-borda: rgba(95, 45, 145, 0.35);
-  --cor-erro: #b3123f;
+   --cor-fundo: #f6eff8;
+   --cor-fundo-secundario: #ffffff;
+   --cor-texto-forte: #1a0a30;
+   --cor-borda: rgba(95, 45, 145, 0.35);
+   --cor-erro: #b3123f;
 
-  /* o roxo e o rosa da marca ficam um pouco mais escuros para o texto branco dos botões e os títulos roxos continuarem legíveis */
-  --cor-primaria: #8a2aa3;
-  --cor-destaque: #a03a72;
+   /* o roxo e o rosa da marca ficam um pouco mais escuros para o texto branco dos botões e os títulos roxos continuarem legíveis */
+   --cor-primaria: #8a2aa3;
+   --cor-destaque: #a03a72;
 
-  --texto-rgb: 43, 18, 76;
+   --texto-rgb: 43, 18, 76;
 
-  /* a tinta do vidro vira roxo escuro (em vez de branco) e fica um pouco mais forte, porque agora ela escurece o fundo */
-  --vidro-rgb: 43, 18, 76;
-  --vidro-forca: 1.3;
+   /* a tinta do vidro vira roxo escuro (em vez de branco) e fica um pouco mais forte, porque agora ela escurece o fundo */
+   --vidro-rgb: 43, 18, 76;
+   --vidro-forca: 1.3;
 
-  /* os painéis escuros viram painéis brancos translúcidos */
-  --painel-rgb: 255, 255, 255;
-  --profundo-rgb: 255, 255, 255;
+   /* os painéis escuros viram painéis brancos translúcidos */
+   --painel-rgb: 255, 255, 255;
+   --profundo-rgb: 255, 255, 255;
+}
+
+/* ---------- alto contraste ---------- */
+
+/* o atributo data-contraste="alto" também fica na tag <html> e funciona junto com qualquer tema
+   aqui: preto puro com branco puro, sem meios-tons; o vidro some (força 0) e os limites passam a ser bordas firmes */
+:root[data-contraste="alto"] {
+   --cor-fundo: #000000;
+   --cor-fundo-secundario: #000000;
+   --cor-texto-forte: #ffffff;
+   --cor-borda: #ffffff;
+   --cor-erro: #ff9db5;
+   --cor-foco: #ffe600;
+   --cor-preenchimento: #5a1670;
+
+   --texto-rgb: 255, 255, 255;
+   --cor-texto-suave: rgb(var(--texto-rgb));
+
+   --vidro-rgb: 255, 255, 255;
+   --vidro-forca: 0;
+   --painel-rgb: 0, 0, 0;
+   --profundo-rgb: 0, 0, 0;
+
+   --grafico-grade: rgba(255, 255, 255, 0.6);
+   --grafico-fundo: rgba(255, 255, 255, 0.25);
+}
+
+/* alto contraste no tema claro: branco puro com preto puro */
+:root[data-tema="claro"][data-contraste="alto"] {
+   --cor-fundo: #ffffff;
+   --cor-fundo-secundario: #ffffff;
+   --cor-texto-forte: #000000;
+   --cor-borda: #000000;
+   --cor-erro: #8a0000;
+   --cor-foco: #0000cc;
+
+   --texto-rgb: 0, 0, 0;
+
+   --vidro-rgb: 0, 0, 0;
+   --painel-rgb: 255, 255, 255;
+   --profundo-rgb: 255, 255, 255;
+
+   --grafico-grade: rgba(0, 0, 0, 0.6);
+   --grafico-fundo: rgba(0, 0, 0, 0.2);
 }

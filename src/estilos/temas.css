@@ -56,3 +56,79 @@
   background: linear-gradient(135deg, #8a2aa3, #6f1f87);
   color: #ffffff;
 }
+
+/* ---------- alto contraste ---------- */
+
+/* fundo liso, sem os brilhos e a grade */
+:root[data-contraste="alto"] body {
+  background-image: none;
+  background-color: var(--cor-fundo);
+}
+
+/* sem desfoque, sombras nem brilhos
+   as bordas de tudo viram linhas firmes: sem o vidro, são elas que mostram onde cada bloco começa e termina
+   o !important é de propósito: este modo precisa vencer qualquer estilo de página */
+:root[data-contraste="alto"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-width: 2px !important;
+  border-color: var(--cor-borda) !important;
+}
+
+:root[data-contraste="alto"] .sidebar::before {
+  display: none;
+}
+
+/* o !important acima também engrossou as linhas da tabela; elas voltam a ser finas */
+:root[data-contraste="alto"] .tabela :is(th, td) {
+  border-width: 0 0 1px !important;
+}
+
+/* o contorno de foco (navegação por teclado) fica mais grosso e numa cor que não existe no resto do site */
+:root[data-contraste="alto"] :focus-visible,
+:root[data-contraste="alto"] .pref__opcao input:focus-visible+.pref__opcao-visual {
+  outline: 3px solid var(--cor-foco) !important;
+  outline-offset: 3px;
+}
+
+/* o título do cartão e o logo usavam o roxo da marca, que não tem contraste suficiente */
+:root[data-contraste="alto"] .cartao-vidro h2 {
+  color: var(--cor-texto);
+}
+
+:root[data-contraste="alto"] .logo__focus {
+  background: none;
+  color: var(--cor-texto);
+}
+
+/* tudo que tinha fundo roxo sólido: roxo bem escuro com texto branco */
+:root[data-contraste="alto"] :is(.botao:not(:disabled),
+  .ada__enviar,
+  .inicio__zona-icone,
+  .passo-card__numero,
+  .criador__avatar,
+  .menu__item--ativo .menu__quadrado,
+  .pref__opcao input:checked + .pref__opcao-visual,
+  .pref__chave:checked,
+  .ada__msg--usuario .ada__balao) {
+  background: var(--cor-preenchimento) !important;
+  color: #ffffff !important;
+}
+
+/* o item da página atual no menu inverte as cores, em vez de depender só do roxo */
+:root[data-contraste="alto"] .menu__item--ativo {
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+/* a conversa aberta na lista da Ada ganha uma borda lateral grossa */
+:root[data-contraste="alto"] .ada__item--ativo {
+  border-left-width: 8px !important;
+}
+
+/* o que está desabilitado fica com borda tracejada, para não depender só de ficar apagado */
+:root[data-contraste="alto"] :disabled {
+  border-style: dashed !important;
+}
