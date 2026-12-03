@@ -60,6 +60,9 @@
    --esp-palavra: 0em;
    --esp-paragrafo: 0em;
 
+   /* ampliação da tela: 1 = 100% (veja o bloco data-ampliacao no fim do arquivo) */
+   --ampliacao: 1;
+
    --fonte-titulo: "Trap", "Inter", sans-serif;
    --fonte-texto: "Inter", sans-serif;
 }
@@ -154,4 +157,23 @@
    --esp-letra: 0.12em;
    --esp-palavra: 0.16em;
    --esp-paragrafo: 2em;
+}
+
+/* ---------- ampliação da tela ---------- */
+
+/* a propriedade zoom aumenta tudo (texto, ícones, espaços) como o zoom do navegador
+   --ampliacao guarda o mesmo número para o CSS compensar o que o zoom também multiplica (como 100vh) */
+:root[data-ampliacao="125"] {
+   --ampliacao: 1.25;
+   zoom: 1.25;
+}
+
+:root[data-ampliacao="150"] {
+   --ampliacao: 1.5;
+   zoom: 1.5;
+}
+
+:root[data-ampliacao="200"] {
+   --ampliacao: 2;
+   zoom: 2;
 }

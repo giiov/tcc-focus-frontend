@@ -265,7 +265,7 @@
   gap: 0.8rem;
 }
 
-@media (max-width: 760px) {
+@container (max-width: 760px) {
   .inicio__paineis {
     grid-template-columns: 1fr;
   }

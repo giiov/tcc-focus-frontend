@@ -21,7 +21,7 @@
 /* a rolagem (horizontal e vertical) fica aqui dentro, e não na página inteira */
 .tabela__rolagem {
   margin-top: 0.75rem;
-  max-height: 60vh;
+  max-height: calc(60vh / var(--ampliacao));
   overflow: auto;
   border: 1px solid var(--cor-borda);
   border-radius: 10px;

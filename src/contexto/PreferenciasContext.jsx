@@ -18,6 +18,7 @@ const PADRAO = {
 //valores aceitos nas preferências de texto (qualquer outra coisa volta para o padrão)
 const FONTES = ["pequeno", "padrao", "grande", "muito-grande"];
 const ESPACAMENTOS = ["padrao", "medio", "amplo"];
+const AMPLIACOES = ["100", "125", "150", "200"];
 
 //lê o que a pessoa escolheu da última vez; se não houver nada (ou estiver corrompido), usa o padrão
 function lerSalvas() {
@@ -32,6 +33,7 @@ function lerSalvas() {
     salvas.tema = salvas.tema === "claro" ? "claro" : "escuro";
     salvas.tamanhoFonte = FONTES.includes(salvas.tamanhoFonte) ? salvas.tamanhoFonte : "padrao";
     salvas.espacamento = ESPACAMENTOS.includes(salvas.espacamento) ? salvas.espacamento : "padrao";
+    salvas.ampliacao = AMPLIACOES.includes(salvas.ampliacao) ? salvas.ampliacao : "100";
     return salvas;
   } catch {
     //texto quebrado ou navegador sem armazenamento: segue com o padrão
@@ -81,13 +83,14 @@ export function usePreferencias() {
 //useLayoutEffect roda antes de o navegador desenhar a tela, então não há "piscada" do tema errado
 export function useAplicarAparencia() {
   const { preferencias } = usePreferencias();
-  const { tema, altoContraste, tamanhoFonte, espacamento } = preferencias;
+  const { tema, altoContraste, tamanhoFonte, espacamento, ampliacao } = preferencias;
 
   useLayoutEffect(() => {
     const raiz = document.documentElement;
     raiz.dataset.tema = tema;
     raiz.dataset.fonte = tamanhoFonte;
     raiz.dataset.espacamento = espacamento;
+    raiz.dataset.ampliacao = ampliacao;
 
     //no contraste normal o atributo nem existe; só aparece quando a opção está ligada
     if (altoContraste) raiz.dataset.contraste = "alto";
@@ -97,7 +100,8 @@ export function useAplicarAparencia() {
       delete raiz.dataset.tema;
       delete raiz.dataset.fonte;
       delete raiz.dataset.espacamento;
+      delete raiz.dataset.ampliacao;
       delete raiz.dataset.contraste;
     };
-  }, [tema, altoContraste, tamanhoFonte, espacamento]);
+  }, [tema, altoContraste, tamanhoFonte, espacamento, ampliacao]);
 }

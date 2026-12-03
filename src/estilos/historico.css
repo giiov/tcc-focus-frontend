@@ -145,7 +145,7 @@
   color: var(--cor-erro);
 }
 
-@media (max-width: 600px) {
+@container (max-width: 600px) {
   .historico__item {
     flex-direction: column;
     align-items: stretch;

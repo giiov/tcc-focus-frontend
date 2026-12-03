@@ -141,7 +141,7 @@
   line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
 }
 
-@media (max-width: 1024px) {
+@container (max-width: 1024px) {
   .sobre__passos-grid {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
@@ -228,7 +228,7 @@
   border-color: rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
 }
 
-@media (max-width: 900px) {
+@container (max-width: 900px) {
   .sobre__grade {
     grid-template-columns: 1fr;
   }
