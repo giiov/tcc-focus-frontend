@@ -239,7 +239,7 @@ function Perfil() {
         </h2>
 
         <p className="dica" role="note">
-          Tema, alto contraste e tamanho da fonte já funcionam. As demais opções ainda são só visuais.
+          Tema, alto contraste, tamanho da fonte e espaçamento já funcionam. As demais opções ainda são só visuais.
         </p>
 
         <div className="pref__secoes">

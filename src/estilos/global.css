@@ -59,6 +59,10 @@ body {
   background-attachment: fixed;
   color: var(--cor-texto);
   font-family: var(--fonte-texto);
+  font-family: var(--fonte-texto);
+  line-height: var(--esp-linha-base);
+  letter-spacing: var(--esp-letra);
+  word-spacing: var(--esp-palavra);
 }
 
 /* garante que dá para ver qual elemento está selecionado ao navegar pelo teclado */
@@ -100,3 +104,12 @@ body {
   top: 0.75rem;
 }
 
+/* os campos e botões do navegador não herdam o espaçamento do texto por conta própria; aqui mandamos herdar */
+button,
+input,
+select,
+textarea {
+  line-height: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}

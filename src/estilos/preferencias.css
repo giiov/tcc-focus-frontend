@@ -35,7 +35,7 @@
   margin: 0;
   color: var(--cor-texto-suave);
   font-size: 0.85rem;
-  line-height: 1.45;
+  line-height: max(calc(1.45 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 /* ---------- grupo de opções (só uma marcada) ---------- */

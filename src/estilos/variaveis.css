@@ -49,6 +49,17 @@
    --grafico-grade: rgba(var(--vidro-rgb), calc(0.15 * var(--vidro-forca)));
    --grafico-fundo: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
 
+   /* espaçamento dos textos (padrão = como o site sempre foi)
+     --esp-linha multiplica as alturas de linha que já existem e --esp-linha-min é o piso delas
+     --esp-letra e --esp-palavra somam espaço entre letras e entre palavras
+     --esp-paragrafo é o espaço extra entre um parágrafo e o seguinte */
+   --esp-linha: 1;
+   --esp-linha-min: 0;
+   --esp-linha-base: normal;
+   --esp-letra: 0em;
+   --esp-palavra: 0em;
+   --esp-paragrafo: 0em;
+
    --fonte-titulo: "Trap", "Inter", sans-serif;
    --fonte-texto: "Inter", sans-serif;
 }
@@ -121,4 +132,26 @@
 
    --grafico-grade: rgba(0, 0, 0, 0.6);
    --grafico-fundo: rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- espaçamento dos textos ---------- */
+
+/* o atributo data-espacamento fica na tag <html>, como o tema
+   "amplo" segue os valores que o WCAG 1.4.12 pede para quem precisa de mais espaço para ler */
+:root[data-espacamento="medio"] {
+   --esp-linha: 1.1;
+   --esp-linha-min: 1.4;
+   --esp-linha-base: 1.5;
+   --esp-letra: 0.05em;
+   --esp-palavra: 0.08em;
+   --esp-paragrafo: 1em;
+}
+
+:root[data-espacamento="amplo"] {
+   --esp-linha: 1.25;
+   --esp-linha-min: 1.5;
+   --esp-linha-base: 1.7;
+   --esp-letra: 0.12em;
+   --esp-palavra: 0.16em;
+   --esp-paragrafo: 2em;
 }

@@ -17,6 +17,7 @@ const PADRAO = {
 
 //valores aceitos nas preferências de texto (qualquer outra coisa volta para o padrão)
 const FONTES = ["pequeno", "padrao", "grande", "muito-grande"];
+const ESPACAMENTOS = ["padrao", "medio", "amplo"];
 
 //lê o que a pessoa escolheu da última vez; se não houver nada (ou estiver corrompido), usa o padrão
 function lerSalvas() {
@@ -30,6 +31,7 @@ function lerSalvas() {
     //dado que vem de fora (o navegador guarda texto que qualquer um pode editar) é conferido antes de ser usado
     salvas.tema = salvas.tema === "claro" ? "claro" : "escuro";
     salvas.tamanhoFonte = FONTES.includes(salvas.tamanhoFonte) ? salvas.tamanhoFonte : "padrao";
+    salvas.espacamento = ESPACAMENTOS.includes(salvas.espacamento) ? salvas.espacamento : "padrao";
     return salvas;
   } catch {
     //texto quebrado ou navegador sem armazenamento: segue com o padrão
@@ -79,12 +81,13 @@ export function usePreferencias() {
 //useLayoutEffect roda antes de o navegador desenhar a tela, então não há "piscada" do tema errado
 export function useAplicarAparencia() {
   const { preferencias } = usePreferencias();
-  const { tema, altoContraste, tamanhoFonte } = preferencias;
+  const { tema, altoContraste, tamanhoFonte, espacamento } = preferencias;
 
   useLayoutEffect(() => {
     const raiz = document.documentElement;
     raiz.dataset.tema = tema;
     raiz.dataset.fonte = tamanhoFonte;
+    raiz.dataset.espacamento = espacamento;
 
     //no contraste normal o atributo nem existe; só aparece quando a opção está ligada
     if (altoContraste) raiz.dataset.contraste = "alto";
@@ -93,7 +96,8 @@ export function useAplicarAparencia() {
     return () => {
       delete raiz.dataset.tema;
       delete raiz.dataset.fonte;
+      delete raiz.dataset.espacamento;
       delete raiz.dataset.contraste;
     };
-  }, [tema, altoContraste, tamanhoFonte]);
+  }, [tema, altoContraste, tamanhoFonte, espacamento]);
 }

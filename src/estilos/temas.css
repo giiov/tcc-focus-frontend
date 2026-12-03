@@ -149,3 +149,10 @@
 :root[data-contraste="alto"] :disabled {
   border-style: dashed !important;
 }
+
+/* ---------- espaçamento dos textos ---------- */
+
+/* espaço extra entre parágrafos e blocos de texto seguidos (só nos níveis médio e amplo, para o padrão continuar igual) */
+:root:is([data-espacamento="medio"], [data-espacamento="amplo"]) :is(p, ul, ol)+ :is(p, ul, ol) {
+  margin-top: var(--esp-paragrafo);
+}

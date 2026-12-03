@@ -58,7 +58,7 @@
 /* na sidebar o nome fica em duas linhas, senão não cabe ao lado da nuvem */
 .sidebar .logo__texto {
   font-size: 1rem;
-  line-height: 1.15;
+  line-height: max(calc(1.15 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 .sidebar .logo__focus {

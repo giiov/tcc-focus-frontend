@@ -40,7 +40,7 @@
   font-size: 0.8rem;
   color: var(--cor-texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: calc(0.05em + var(--esp-letra));
 }
 
 .resumo__numero {
@@ -94,6 +94,6 @@
   background: rgba(var(--profundo-rgb), 0.55);
   color: var(--cor-texto);
   font-size: 0.85rem;
-  line-height: 1.5;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
 }
 

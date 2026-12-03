@@ -80,7 +80,7 @@
 
 .inicio__zona-texto {
   font-size: 0.95rem;
-  line-height: 1.4;
+  line-height: max(calc(1.4 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 .inicio__zona-texto strong {
@@ -155,7 +155,7 @@
   margin-right: 0.25rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: calc(0.12em + var(--esp-letra));
   text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
@@ -235,7 +235,7 @@
 .inicio__numero-rotulo {
   display: block;
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em + var(--esp-letra));
   text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
@@ -245,7 +245,7 @@
   font-family: var(--fonte-titulo);
   font-size: 1.35rem;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: max(calc(1.4 * var(--esp-linha)), var(--esp-linha-min));
   color: var(--cor-texto-forte);
 }
 

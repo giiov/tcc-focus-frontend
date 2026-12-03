@@ -16,7 +16,7 @@
   font-family: var(--fonte-titulo);
   font-weight: 900;
   font-size: 2rem;
-  line-height: 1.1;
+  line-height: max(calc(1.1 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 .sobre__subtitulo {
@@ -72,7 +72,7 @@
   margin: 0;
   padding-left: 1.25rem;
   font-size: 0.9rem;
-  line-height: 1.8;
+  line-height: max(calc(1.8 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 /* o cartão como usar esticado ocupa a largura toda entre a grade e a equipe */
@@ -138,7 +138,7 @@
   margin: 0;
   font-size: 0.85rem;
   color: var(--cor-texto-suave);
-  line-height: 1.5;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 @media (max-width: 1024px) {

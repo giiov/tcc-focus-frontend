@@ -88,7 +88,7 @@
   border-radius: 6px;
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em + var(--esp-letra));
   color: var(--cor-texto);
   background: rgba(152, 51, 175, 0.35);
 }

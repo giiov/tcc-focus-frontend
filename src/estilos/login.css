@@ -79,7 +79,7 @@
   font-family: var(--fonte-titulo);
   font-weight: 900;
   font-size: 1.9rem;
-  line-height: 1.15;
+  line-height: max(calc(1.15 * var(--esp-linha)), var(--esp-linha-min));
   color: #ffffff;
 }
 
@@ -87,7 +87,7 @@
   max-width: 38ch;
   margin: 0;
   color: var(--cor-texto-suave);
-  line-height: 1.6;
+  line-height: max(calc(1.6 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 /* área do cartão no lado direito */

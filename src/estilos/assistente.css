@@ -84,7 +84,7 @@
   padding: 0.6rem 0.9rem;
   border-radius: 14px;
   font-size: 0.95rem;
-  line-height: 1.55;
+  line-height: max(calc(1.55 * var(--esp-linha)), var(--esp-linha-min));
   background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
   border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   box-shadow: inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
@@ -315,7 +315,7 @@
   margin: 0.5rem 0;
   color: var(--cor-texto-suave);
   font-size: 0.8rem;
-  line-height: 1.5;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
   text-align: center;
 }
 
@@ -432,7 +432,7 @@
   margin: 0 0 0.75rem;
   color: var(--cor-erro);
   font-size: 0.78rem;
-  line-height: 1.4;
+  line-height: max(calc(1.4 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 /* área principal da conversa */
@@ -477,7 +477,7 @@
 
   .ada__cabecalho .ada__subtitulo {
     font-size: 0.78rem;
-    line-height: 1.35;
+    line-height: max(calc(1.35 * var(--esp-linha)), var(--esp-linha-min));
   }
 
   .ada__historico-topo {
