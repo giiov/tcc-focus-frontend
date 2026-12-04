@@ -239,8 +239,12 @@ function Perfil() {
         </h2>
 
         <p className="dica" role="note">
-          Tema, alto contraste, tamanho da fonte, espaçamento e ampliação já funcionam. Só a opção de gráficos acessíveis ainda é visual.
+          Nos gráficos, o resumo e a identificação ficam sempre disponíveis.
+          Com a opção acessível ativada, descrições detalhadas e tabelas ficam
+          abertas; desativada, use o botão de cada gráfico para exibi-las. A
+          navegação por teclado funciona nos dois estados.
         </p>
+
 
         <div className="pref__secoes">
           <div className="cartao-vidro pref__cartao">
@@ -287,7 +291,7 @@ function Perfil() {
             <Interruptor
               id="graficos-acessiveis"
               legenda="Gráficos acessíveis"
-              descricao="Mostra os gráficos com padrões, rótulos nos valores e uma tabela com os dados."
+              descricao="Abre automaticamente a descrição detalhada e a tabela de cada gráfico. Desativada, elas podem ser exibidas pelo botão; o resumo, a identificação e a navegação por teclado permanecem disponíveis."
               marcado={preferencias.graficosAcessiveis}
               aoMudar={(valor) => atualizarPreferencia("graficosAcessiveis", valor)}
             />

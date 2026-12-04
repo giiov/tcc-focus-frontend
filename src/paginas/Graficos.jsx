@@ -1,5 +1,4 @@
 import { useId, useState } from "react";
-import { Info } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -25,6 +24,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { usePreferencias } from "../contexto/PreferenciasContext";
 
 //cores do tema, usadas em ordem nos gráficos que têm várias fatias ou barras
 const PALETA = ["#a63fb8", "#d37be0", "#7b2cbf", "#e0aaff", "#9d4edd", "#c77dff", "#f15bb5", "#5a189a"];
@@ -80,68 +80,100 @@ function encurtarNomeRecurso(nome) {
 
 //cartão padrão de gráfico: se não houver dados suficientes, mostra um aviso em vez de um gráfico vazio
 //"minimo" é quantos pontos o gráfico precisa para fazer sentido (área precisa de 2 dias, radar de 3 tags)
-function CartaoGrafico({ titulo, info, dados, moeda, minimo = 1, classe = "", children }) {
-  const [infoAberta, setInfoAberta] = useState(false);
-  const infoId = useId();
-
-  function aoPressionarTecla(evento) {
-    if (evento.key === "Escape" && infoAberta) {
-      setInfoAberta(false);
-    }
-  }
+function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe = "", children }) {
+  const [tabelaAberta, setTabelaAberta] = useState(false);
+  const { preferencias } = usePreferencias();
+  const detalhesAbertos = preferencias.graficosAcessiveis || tabelaAberta;
+  const tituloId = useId();
+  const resumoId = useId();
+  const descricaoId = useId();
+  const detalhesId = useId();
+  const descricaoAcessivel = [
+    resumoId,
+    detalhesAbertos && info ? descricaoId : null,
+  ].filter(Boolean).join(" ");
 
   return (
-    <div className={`cartao-vidro ${classe}`} onKeyDown={aoPressionarTecla}>
+    <section
+      className={`cartao-vidro ${classe}`}
+      aria-labelledby={tituloId}
+      aria-describedby={descricaoAcessivel}
+    >
       <div className="grafico__cabecalho">
-        <h2>{titulo}</h2>
-        {info && (
-          <button
-            type="button"
-            className="grafico__info-botao"
-            aria-expanded={infoAberta}
-            aria-controls={infoId}
-            aria-label={`O que mostra o gráfico ${titulo}`}
-            title="O que mostra este gráfico?"
-            onClick={() => setInfoAberta((aberta) => !aberta)}
-          >
-            <Info size={15} aria-hidden="true" />
-          </button>
-        )}
+        <h2 id={tituloId}>{titulo}</h2>
       </div>
 
-      {info && infoAberta && (
-        <p id={infoId} className="grafico__info-painel">
-          {info}
+      <p id={resumoId} className="grafico__resumo">
+        {resumo}
+      </p>
+
+      {dados.length >= minimo ? (
+        <div
+          className="grafico__visual"
+          role="group"
+          aria-label={`Gráfico: ${titulo}`}
+          aria-describedby={descricaoAcessivel}
+        >
+          {children}
+        </div>
+      ) : (
+        <p className="dica">
+          Sem dados suficientes neste arquivo para este gráfico.
         </p>
       )}
 
-      {dados.length >= minimo ? (
-        <>
-          <div aria-hidden="true">{children}</div>
-          <table className="sr-only">
-            <caption>{titulo}: dados do gráfico</caption>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Custo</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dados.map((item, i) => (
-                <tr key={i}>
-                  <td>{item.nomeCompleto || item.nome || item.name}</td>
-                  <td>{formatar(item.valor, moeda)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      ) : (
-        <p className="dica">Sem dados suficientes neste arquivo para este gráfico.</p>
+      {!preferencias.graficosAcessiveis && (
+        <button
+          type="button"
+          className="grafico__tabela-botao"
+          aria-expanded={detalhesAbertos}
+          aria-controls={detalhesId}
+          onClick={() => setTabelaAberta((aberta) => !aberta)}
+        >
+          {detalhesAbertos
+            ? "Ocultar descrição e tabela"
+            : dados.length >= minimo
+              ? "Exibir descrição detalhada e tabela"
+              : "Exibir descrição detalhada"}
+        </button>
       )}
-    </div>
+
+      <div
+        id={detalhesId}
+        className="grafico__detalhes"
+        hidden={!detalhesAbertos}
+      >
+        {info && (
+          <p id={descricaoId} className="grafico__info-painel">
+            {info}
+          </p>
+        )}
+        {dados.length >= minimo && (
+          <div className="tabela-grafico__rolagem">
+            <table className="tabela">
+              <caption>{titulo}: dados do gráfico</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Valor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dados.map((item, i) => (
+                  <tr key={i}>
+                    <td>{item.nomeCompleto || item.nome || item.name}</td>
+                    <td>{formatar(item.valor, moeda)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
+
 
 //como desenhar cada retângulo do treemap: cor da paleta, nome completo com quebra automática de linha
 //o recharts chama esta função uma vez por retângulo e entrega posição, tamanho, valor e nome
@@ -161,6 +193,9 @@ function CelulaTreemap({ x, y, width, height, index, name, depth, value, payload
         y={y}
         width={width}
         height={height}
+        tabIndex={0}
+        role="img"
+        aria-label={name ? `${name}: ${formatar(valor)}` : "Recurso"}
         fill={cor}
         stroke="#1a0626"
         strokeWidth={2}
@@ -280,13 +315,14 @@ function Graficos({ resultado }) {
         {/*1. barras verticais: custo por serviço (o que você já tinha)*/}
         <CartaoGrafico
           titulo="Custo por serviço"
+          resumo="Compara o custo total entre os serviços de nuvem no período."
           info="Mostra quanto cada serviço de nuvem custou no período. Ajuda a identificar rapidamente quais serviços concentram a maior parte dos gastos para priorizar análises e otimizações."
           dados={porServico}
           moeda={r?.moeda}
           classe="graficos__largo"
         >
           <ResponsiveContainer width="100%" height={350}>
-            <BarChart data={porServico} margin={{ top: 15, right: 20, left: 15, bottom: 20 }}>
+            <BarChart accessibilityLayer data={porServico} margin={{ top: 15, right: 20, left: 15, bottom: 20 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
               <XAxis dataKey="nome" stroke="var(--cor-texto)" interval={0} angle={-23} textAnchor="end" height={90} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
               <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
@@ -299,6 +335,7 @@ function Graficos({ resultado }) {
         {/*2. área com degradê: evolução por dia (precisa de pelo menos 2 dias para formar uma linha)*/}
         <CartaoGrafico
           titulo="Custo por dia"
+          resumo="Apresenta como o custo total mudou a cada dia."
           info="Exibe a evolução diária dos custos ao longo do tempo. Ajuda a detectar picos inesperados, mudanças de consumo ou o impacto de alterações feitas no ambiente."
           dados={porDia}
           moeda={r?.moeda}
@@ -306,7 +343,7 @@ function Graficos({ resultado }) {
           classe="graficos__largo"
         >
           <ResponsiveContainer width="100%" height={300}>
-            <AreaChart data={porDia} margin={{ top: 15, right: 20, left: 15, bottom: 10 }}>
+            <AreaChart accessibilityLayer data={porDia} margin={{ top: 15, right: 20, left: 15, bottom: 10 }}>
               {/*defs guarda o degradê; o Area o usa pelo id com fill="url(#degrade)"*/}
               <defs>
                 <linearGradient id="degrade" x1="0" y1="0" x2="0" y2="1">
@@ -327,12 +364,13 @@ function Graficos({ resultado }) {
         {/*3. rosca: proporção por categoria (é um PieChart com innerRadius, o "buraco" do meio)*/}
         <CartaoGrafico
           titulo="Custo por categoria de serviço"
+          resumo="Mostra a participação de cada categoria de serviço no custo."
           info="Agrupa os gastos por categoria (como computação, armazenamento ou rede) no padrão FOCUS. Facilita entender qual tipo de infraestrutura pesa mais no orçamento entre diferentes provedores."
           dados={porCategoria}
           moeda={r?.moeda}
         >
           <ResponsiveContainer width="100%" height={320}>
-            <PieChart margin={{ top: 10, bottom: 20 }}>
+            <PieChart accessibilityLayer margin={{ top: 10, bottom: 20 }}>
               <Pie
                 data={porCategoria}
                 dataKey="valor"
@@ -366,13 +404,14 @@ function Graficos({ resultado }) {
         {/*4. barras horizontais: tipo de cobrança; créditos (negativos) ficam em rosa*/}
         <CartaoGrafico
           titulo="Custo por tipo de cobrança"
+          resumo="Compara custos por tipo de cobrança, incluindo créditos e descontos."
           info="Separa os valores pela natureza da cobrança (uso, compras de compromisso, impostos e créditos/descontos). Ajuda a diferenciar o consumo real de ajustes financeiros e descontos."
           dados={porCobranca}
           moeda={r?.moeda}
         >
           <ResponsiveContainer width="100%" height={320}>
             {/*layout="vertical" é o que deita as barras; por isso o XAxis vira número e o YAxis vira categoria*/}
-            <BarChart data={porCobranca} layout="vertical" margin={{ top: 15, right: 30, left: 15, bottom: 15 }}>
+            <BarChart accessibilityLayer data={porCobranca} layout="vertical" margin={{ top: 15, right: 30, left: 15, bottom: 15 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
               <XAxis type="number" stroke="var(--cor-texto)" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
               <YAxis type="category" dataKey="nome" stroke="var(--cor-texto)" width={110} tick={{ fill: "var(--cor-texto)", fontSize: 12 }} />
@@ -389,13 +428,14 @@ function Graficos({ resultado }) {
         {/*5. funil: do preço de tabela até o valor efetivamente pago*/}
         <CartaoGrafico
           titulo="Preço de lista até o valor efetivo"
+          resumo="Mostra a redução de preço desde o valor de lista até o valor efetivo."
           info="Compara o preço cheio de tabela com o valor contratado, faturado e efetivo. Mostra o quanto descontos, contratos e compromissos reduziram o custo final."
           dados={funil}
           moeda={r?.moeda}
           minimo={2}
         >
           <ResponsiveContainer width="100%" height={320}>
-            <FunnelChart margin={{ top: 20, right: 150, bottom: 20, left: 20 }}>
+            <FunnelChart accessibilityLayer margin={{ top: 20, right: 150, bottom: 20, left: 20 }}>
               <Tooltip {...propsTooltip} />
               <Funnel dataKey="valor" nameKey="nome" data={funil} neckWidth={60} isAnimationActive>
                 {/*LabelList escreve o nome dentro de cada fatia do funil*/}
@@ -409,6 +449,7 @@ function Graficos({ resultado }) {
         {/*minimo={2}: com um retângulo só o treemap vira um bloco gigante, então pedimos pelo menos 2*/}
         <CartaoGrafico
           titulo="Custo por tipo de recurso"
+          resumo="Compara a participação dos tipos de recurso no custo total."
           info="Apresenta a proporção de gastos por tipo específico de recurso (como máquinas virtuais, bancos ou volumes). Ajuda a localizar quais tipos de recurso geram mais despesa."
           dados={tiposTreemap}
           moeda={r?.moeda}
@@ -424,12 +465,13 @@ function Graficos({ resultado }) {
         {/*7. barras radiais: os 5 recursos mais caros*/}
         <CartaoGrafico
           titulo="Top 5 recursos mais caros"
+          resumo="Destaca os cinco recursos individuais de maior custo."
           info="Lista os cinco recursos individuais com maior custo no arquivo. É útil para investigar instâncias ou recursos específicos que estão puxando a fatura para cima."
           dados={recursos}
           moeda={r?.moeda}
         >
           <ResponsiveContainer width="100%" height={320}>
-            <RadialBarChart cx="28%" cy="50%" innerRadius="20%" outerRadius="85%" barSize={12} data={recursos}>
+            <RadialBarChart accessibilityLayer cx="28%" cy="50%" innerRadius="20%" outerRadius="85%" barSize={12} data={recursos}>
               <RadialBar dataKey="valor" background={{ fill: "var(--grafico-fundo)" }} cornerRadius={6} />
               <Tooltip
                 {...propsTooltip}
@@ -478,13 +520,14 @@ function Graficos({ resultado }) {
         {/*8. radar: gasto por valor de tag; com menos de 3 tags o radar vira uma linha reta, então exigimos 3*/}
         <CartaoGrafico
           titulo={`Custo por tag${g.custo_por_tag ? ` (${g.custo_por_tag.chave})` : ""}`}
+          resumo="Distribui os custos conforme os valores da tag selecionada."
           info="Mostra a distribuição dos custos pelos valores de uma tag de alocação (como projeto, ambiente ou equipe). Ajuda no rateio de gastos e na visibilidade financeira entre áreas."
           dados={porTag}
           moeda={r?.moeda}
           minimo={3}
         >
           <ResponsiveContainer width="100%" height={320}>
-            <RadarChart data={porTag} outerRadius="65%" margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
+            <RadarChart accessibilityLayer data={porTag} outerRadius="65%" margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
               <PolarGrid stroke="var(--grafico-grade)" />
               <PolarAngleAxis dataKey="nome" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
               <Tooltip {...propsTooltip} />

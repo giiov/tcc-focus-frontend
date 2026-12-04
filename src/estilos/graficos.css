@@ -4,12 +4,13 @@
 .graficos__grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  align-items: start;
   gap: 20px;
   margin-top: 20px;
 }
 
 /* previne que qualquer gráfico vaze ou quebre o grid */
-.graficos__grade > .cartao-vidro {
+.graficos__grade>.cartao-vidro {
   min-width: 0;
   overflow: hidden;
   display: flex;
@@ -64,6 +65,13 @@
   margin: 0;
 }
 
+.cartao-vidro .grafico__resumo {
+  margin: 0 0 0.85rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
+}
+
 .grafico__info-botao {
   flex-shrink: 0;
   display: grid;
@@ -97,3 +105,61 @@
   line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
 }
 
+
+/* Botão para alternar entre gráfico e tabela */
+.grafico__tabela-botao {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  border-radius: 12px;
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
+  color: var(--cor-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.grafico__tabela-botao:hover {
+  border-color: rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
+  background: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+}
+
+.grafico__detalhes {
+  margin-top: 0.75rem;
+}
+
+/* Área da tabela alternativa */
+.tabela-grafico__rolagem {
+  width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.tabela-grafico__rolagem table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-grafico__rolagem caption {
+  padding: 0.6rem;
+  color: var(--cor-texto-forte);
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabela-grafico__rolagem th,
+.tabela-grafico__rolagem td {
+  padding: 0.65rem;
+  border: 1px solid rgba(var(--vidro-rgb), 0.2);
+  color: var(--cor-texto);
+  text-align: left;
+}
+
+.tabela-grafico__rolagem th {
+  background: rgba(152, 51, 175, 0.2);
+}
