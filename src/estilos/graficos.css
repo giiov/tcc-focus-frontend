@@ -1,5 +1,12 @@
 /* ---------- gráficos e resumo ---------- */
 
+/* Tipografia dos gráficos: acompanha as preferências de acessibilidade */
+.graficos__grade {
+  --grafico-fonte: 0.75rem;
+  --grafico-fonte-pequena: 0.6875rem;
+  --grafico-linha: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
+}
+
 /* grade dos gráficos: 2 colunas quando cabe, 1 coluna em tela estreita */
 .graficos__grade {
   display: grid;
@@ -186,4 +193,36 @@
 
 .grafico__lista-valores strong {
   flex-shrink: 0;
+}
+
+/* Área visual dos gráficos */
+.grafico__visual {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Textos gerados pelas legendas do Recharts */
+.grafico__visual .recharts-legend-wrapper {
+  max-width: 100%;
+  overflow: visible;
+}
+
+.grafico__visual .recharts-legend-item-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: var(--grafico-linha);
+  letter-spacing: var(--esp-letra);
+  word-spacing: var(--esp-palavra);
+}
+
+/* Evita que a grade force cartões maiores que o espaço disponível */
+.graficos__grade {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+/* Permite que os conteúdos internos encolham sem vazar do cartão */
+.graficos__grade>.cartao-vidro,
+.grafico__visual {
+  min-width: 0;
 }

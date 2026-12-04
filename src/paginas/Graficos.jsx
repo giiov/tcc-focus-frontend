@@ -188,7 +188,12 @@ function CelulaTreemap({
   const valor = value ?? payload?.valor ?? 0;
   const cor = PALETA[index % PALETA.length];
   //em blocos menores ou mais estreitos, reduzimos a fonte para exibir o nome completo
-  const tamanhoFonte = width < 75 || height < 40 ? 10 : width < 120 ? 11 : 12;
+  const tamanhoFonte =
+    width < 75 || height < 40
+      ? "var(--grafico-fonte-pequena)"
+      : width < 120
+        ? "var(--grafico-fonte)"
+        : "calc(var(--grafico-fonte) * 1.1)";
 
   return (
     <g>
@@ -239,7 +244,13 @@ function CelulaTreemap({
             {name}
 
             {mostrarValor && width > 90 && height > 48 && (
-              <div style={{ fontSize: "10px", marginTop: "4px" }}>
+              <div
+                style={{
+                  fontSize: "var(--grafico-fonte-pequena)",
+                  marginTop: "0.25rem",
+                  lineHeight: "var(--grafico-linha)",
+                }}
+              >
                 {formatar(valor, moeda)}
               </div>
             )}
@@ -334,10 +345,19 @@ function Graficos({ resultado }) {
           classe="graficos__largo"
         >
           <ResponsiveContainer width="100%" height={350}>
-            <BarChart accessibilityLayer data={porServico} margin={{ top: 15, right: 20, left: 15, bottom: 20 }}>
+            <BarChart accessibilityLayer data={porServico} margin={{ top: 30, right: 20, left: 15, bottom: 20 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
               <XAxis dataKey="nome" stroke="var(--cor-texto)" interval={0} angle={-23} textAnchor="end" height={90} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
-              <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
+              <YAxis
+                stroke="var(--cor-texto)"
+                width={80}
+                domain={[0, (dataMax) => dataMax * 1.15]}
+                tick={{
+                  fill: "var(--cor-texto)",
+                  fontSize: 11,
+                }}
+                tickFormatter={(v) => formatar(v)}
+              />
               <Tooltip {...propsTooltip} />
               <Bar dataKey="valor" name="Custo" fill="#a63fb8" maxBarSize={48} radius={[6, 6, 0, 0]}>
                 {graficosAcessiveis && (
@@ -345,7 +365,7 @@ function Graficos({ resultado }) {
                     dataKey="valor"
                     position="top"
                     formatter={(valor) => formatar(valor, r?.moeda)}
-                    style={{ fill: "var(--cor-texto)", fontSize: 11 }}
+                    style={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte)" }}
                   />
                 )}
               </Bar>
@@ -391,7 +411,7 @@ function Graficos({ resultado }) {
                     dataKey="valor"
                     position="top"
                     formatter={(valor) => formatar(valor, r?.moeda)}
-                    style={{ fill: "var(--cor-texto)", fontSize: 10 }}
+                    style={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte-pequena)" }}
                   />
                 )}
               </Area>
@@ -407,7 +427,10 @@ function Graficos({ resultado }) {
           dados={porCategoria}
           moeda={r?.moeda}
         >
-          <ResponsiveContainer width="100%" height={320}>
+          <ResponsiveContainer
+            width="100%"
+            height={graficosAcessiveis ? 390 : 320}
+          >
             <PieChart accessibilityLayer margin={{ top: 10, bottom: 20 }}>
               <Pie
                 data={porCategoria}
@@ -437,8 +460,12 @@ function Graficos({ resultado }) {
                 }}
                 wrapperStyle={{
                   color: "var(--cor-texto)",
-                  fontSize: "12px",
+                  fontSize: "var(--grafico-fonte)",
+                  lineHeight: "var(--grafico-linha)",
                   paddingTop: "10px",
+                  width: "100%",
+                  maxWidth: "100%",
+                  overflow: "visible",
                 }}
               />
             </PieChart>
@@ -470,7 +497,7 @@ function Graficos({ resultado }) {
                     dataKey="valor"
                     position="right"
                     formatter={(valor) => formatar(valor, r?.moeda)}
-                    style={{ fill: "var(--cor-texto)", fontSize: 10 }}
+                    style={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte-pequena)" }}
                   />
                 )}
               </Bar>
@@ -492,7 +519,7 @@ function Graficos({ resultado }) {
               <Tooltip {...propsTooltip} />
               <Funnel dataKey="valor" nameKey="nome" data={funil} neckWidth={60} isAnimationActive>
                 {/*LabelList escreve o nome dentro de cada fatia do funil*/}
-                <LabelList position="right" dataKey="rotulo" fill="var(--cor-texto)" stroke="none" style={{ fontSize: "12px", fontWeight: 500 }} />
+                <LabelList position="right" dataKey="rotulo" fill="var(--cor-texto)" stroke="none" style={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte)", fontWeight: 500 }} />
               </Funnel>
             </FunnelChart>
           </ResponsiveContainer>
@@ -549,10 +576,13 @@ function Graficos({ resultado }) {
                 iconSize={10}
                 wrapperStyle={{
                   color: "var(--cor-texto)",
-                  fontSize: "12px",
-                  lineHeight: "22px",
-                  maxWidth: "52%",
+                  fontSize: "1rem",
+                  lineHeight: "var(--esp-linha)",
+                  width: "45%",
+                  maxWidth: "none",
                   paddingLeft: "8px",
+                  overflow: "visible",
+                  whiteSpace: "normal",
                 }}
                 formatter={(value, entry) => {
                   const completo = entry?.payload?.nomeCompleto || value;
@@ -563,11 +593,15 @@ function Graficos({ resultado }) {
                       title={completo}
                       style={{
                         color: "var(--cor-texto)",
-                        display: "inline-block",
-                        maxWidth: "180px",
+                        display: "block",
+                        width: "100%",
+                        fontSize: "1rem",
+                        lineHeight: "var(--esp-linha)",
+                        letterSpacing: "var(--esp-letra)",
+                        wordSpacing: "var(--esp-palavra)",
                         whiteSpace: "normal",
                         overflowWrap: "anywhere",
-                        verticalAlign: "middle",
+                        wordBreak: "break-word",
                       }}
                     >
                       {graficosAcessiveis
@@ -593,7 +627,7 @@ function Graficos({ resultado }) {
           <ResponsiveContainer width="100%" height={320}>
             <RadarChart accessibilityLayer data={porTag} outerRadius="65%" margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
               <PolarGrid stroke="var(--grafico-grade)" />
-              <PolarAngleAxis dataKey="nome" tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
+              <PolarAngleAxis dataKey="nome" tick={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte)" }} />
               <Tooltip {...propsTooltip} />
               <Radar dataKey="valor" name="Custo" stroke="#d37be0" fill="#a63fb8" fillOpacity={0.5} />
             </RadarChart>
