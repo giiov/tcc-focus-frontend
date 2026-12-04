@@ -3,6 +3,25 @@
    fica por último no index.css, para ganhar das regras das páginas
    ========================================================================== */
 
+:root {
+  /* cores usadas pelos gráficos */
+  --grafico-cor-1: #a63fb8;
+  --grafico-cor-2: #d37be0;
+  --grafico-cor-3: #7b2cbf;
+  --grafico-cor-4: #e0aaff;
+  --grafico-cor-5: #9d4edd;
+  --grafico-cor-6: #c77dff;
+  --grafico-cor-7: #f15bb5;
+  --grafico-cor-8: #5a189a;
+
+  --grafico-cor-negativo: #f15bb5;
+  --grafico-texto-interno: #ffffff;
+
+  --grafico-tooltip-fundo: #2a0a3d;
+  --grafico-tooltip-texto: #ffffff;
+  --grafico-tooltip-borda: #a63fb8;
+}
+
 /* ---------- tamanho da fonte ---------- */
 
 /* todos os tamanhos do site estão em rem, e 1rem é o tamanho da fonte da tag <html>
@@ -80,6 +99,44 @@
 :root[data-contraste="alto"] body {
   background-image: none;
   background-color: var(--cor-fundo);
+}
+
+/* paleta clara e bem diferenciada sobre fundo preto */
+:root[data-contraste="alto"] {
+  --grafico-cor-1: #ffff00;
+  --grafico-cor-2: #00ffff;
+  --grafico-cor-3: #ff66ff;
+  --grafico-cor-4: #7fff00;
+  --grafico-cor-5: #ff9900;
+  --grafico-cor-6: #66aaff;
+  --grafico-cor-7: #ff6666;
+  --grafico-cor-8: #ffffff;
+
+  --grafico-cor-negativo: #ff6666;
+  --grafico-texto-interno: #000000;
+
+  --grafico-tooltip-fundo: #000000;
+  --grafico-tooltip-texto: #ffffff;
+  --grafico-tooltip-borda: #ffffff;
+}
+
+:root[data-tema="claro"][data-contraste="alto"] {
+  /* paleta escura e diferenciada sobre fundo branco */
+  --grafico-cor-1: #6b4200;
+  --grafico-cor-2: #005a70;
+  --grafico-cor-3: #72006b;
+  --grafico-cor-4: #285c00;
+  --grafico-cor-5: #9c3500;
+  --grafico-cor-6: #003c91;
+  --grafico-cor-7: #990000;
+  --grafico-cor-8: #333333;
+
+  --grafico-cor-negativo: #990000;
+  --grafico-texto-interno: #ffffff;
+
+  --grafico-tooltip-fundo: #ffffff;
+  --grafico-tooltip-texto: #000000;
+  --grafico-tooltip-borda: #000000;
 }
 
 /* sem desfoque, sombras nem brilhos

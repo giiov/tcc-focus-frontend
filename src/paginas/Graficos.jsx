@@ -27,17 +27,31 @@ import {
 import { usePreferencias } from "../contexto/PreferenciasContext";
 
 //cores do tema, usadas em ordem nos gráficos que têm várias fatias ou barras
-const PALETA = ["#a63fb8", "#d37be0", "#7b2cbf", "#e0aaff", "#9d4edd", "#c77dff", "#f15bb5", "#5a189a"];
+const PALETA = [
+  "var(--grafico-cor-1)",
+  "var(--grafico-cor-2)",
+  "var(--grafico-cor-3)",
+  "var(--grafico-cor-4)",
+  "var(--grafico-cor-5)",
+  "var(--grafico-cor-6)",
+  "var(--grafico-cor-7)",
+  "var(--grafico-cor-8)",
+];
 
 //estilo da caixinha que aparece ao passar o mouse: fundo escuro e texto branco para dar para ler
-const estiloTooltip = { background: "#2a0a3d", border: "1px solid #a63fb8", borderRadius: 8, color: "#ffffff" };
+const estiloTooltip = {
+  background: "var(--grafico-tooltip-fundo)",
+  border: "1px solid var(--grafico-tooltip-borda)",
+  borderRadius: 8,
+  color: "var(--grafico-tooltip-texto)",
+};
 
 //props repetidas em todo Tooltip, guardadas aqui para não copiar 8 vezes
 //cursor muda o bloco cinza que aparece atrás da barra quando o mouse passa
 const propsTooltip = {
   contentStyle: estiloTooltip,
-  itemStyle: { color: "#ffffff" },
-  labelStyle: { color: "#ffffff" },
+  itemStyle: { color: "var(--grafico-tooltip-texto)" },
+  labelStyle: { color: "var(--grafico-tooltip-texto)" },
   cursor: { fill: "var(--grafico-fundo)" },
   formatter: (valor) => [formatar(Number(valor) || 0), "Custo"],
 };
@@ -206,7 +220,7 @@ function CelulaTreemap({
         role="img"
         aria-label={name ? `${name}: ${formatar(valor)}` : "Recurso"}
         fill={cor}
-        stroke="#1a0626"
+        stroke="var(--cor-borda)"
         strokeWidth={2}
         rx={4}
       >
@@ -227,7 +241,7 @@ function CelulaTreemap({
             style={{
               width: "100%",
               height: "100%",
-              color: "#ffffff",
+              color: "var(--grafico-texto-interno)",
               fontSize: `${tamanhoFonte}px`,
               fontWeight: 600,
               lineHeight: 1.22,
@@ -359,7 +373,7 @@ function Graficos({ resultado }) {
                 tickFormatter={(v) => formatar(v)}
               />
               <Tooltip {...propsTooltip} />
-              <Bar dataKey="valor" name="Custo" fill="#a63fb8" maxBarSize={48} radius={[6, 6, 0, 0]}>
+              <Bar dataKey="valor" name="Custo" fill="var(--grafico-cor-1)" maxBarSize={48} radius={[6, 6, 0, 0]}>
                 {graficosAcessiveis && (
                   <LabelList
                     dataKey="valor"
@@ -388,8 +402,8 @@ function Graficos({ resultado }) {
               {/*defs guarda o degradê; o Area o usa pelo id com fill="url(#degrade)"*/}
               <defs>
                 <linearGradient id="degrade" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#a63fb8" stopOpacity={0.8} />
-                  <stop offset="95%" stopColor="#a63fb8" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--grafico-cor-1)" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="var(--grafico-cor-1)" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--grafico-grade)" />
@@ -401,7 +415,7 @@ function Graficos({ resultado }) {
                 type="monotone"
                 dataKey="valor"
                 name="Custo"
-                stroke="#d37be0"
+                stroke="var(--grafico-cor-2)"
                 strokeWidth={2}
                 fill="url(#degrade)"
                 dot={graficosAcessiveis ? { r: 4 } : false}
@@ -489,7 +503,7 @@ function Graficos({ resultado }) {
               <Tooltip {...propsTooltip} />
               <Bar dataKey="valor" name="Custo" maxBarSize={36} radius={[0, 6, 6, 0]}>
                 {porCobranca.map((d, i) => (
-                  <Cell key={i} fill={d.valor < 0 ? "#f15bb5" : "#a63fb8"} />
+                  <Cell key={i} fill={d.valor < 0 ? "var(--grafico-cor-negativo)" : "var(--grafico-cor-1)"} />
                 ))}
 
                 {graficosAcessiveis && (
@@ -629,7 +643,7 @@ function Graficos({ resultado }) {
               <PolarGrid stroke="var(--grafico-grade)" />
               <PolarAngleAxis dataKey="nome" tick={{ fill: "var(--cor-texto)", fontSize: "var(--grafico-fonte)" }} />
               <Tooltip {...propsTooltip} />
-              <Radar dataKey="valor" name="Custo" stroke="#d37be0" fill="#a63fb8" fillOpacity={0.5} />
+              <Radar dataKey="valor" name="Custo" stroke="var(--grafico-cor-2)" fill="var(--grafico-cor-1)" fillOpacity={0.5} />
             </RadarChart>
           </ResponsiveContainer>
           {graficosAcessiveis && (
