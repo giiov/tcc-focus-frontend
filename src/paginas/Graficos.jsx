@@ -177,7 +177,11 @@ function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe 
 
 //como desenhar cada retângulo do treemap: cor da paleta, nome completo com quebra automática de linha
 //o recharts chama esta função uma vez por retângulo e entrega posição, tamanho, valor e nome
-function CelulaTreemap({ x, y, width, height, index, name, depth, value, payload }) {
+function CelulaTreemap({
+  x, y, width, height, index, name, depth, value, payload,
+  mostrarValor = false,
+  moeda,
+}) {
   //depth 0 é o retângulo "raiz" que envolve todos; não desenhamos esse
   if (depth === 0 || !width || !height) return null;
 
@@ -233,6 +237,12 @@ function CelulaTreemap({ x, y, width, height, index, name, depth, value, payload
             }}
           >
             {name}
+
+            {mostrarValor && width > 90 && height > 48 && (
+              <div style={{ fontSize: "10px", marginTop: "4px" }}>
+                {formatar(valor, moeda)}
+              </div>
+            )}
           </div>
         </foreignObject>
       )}
@@ -241,6 +251,9 @@ function CelulaTreemap({ x, y, width, height, index, name, depth, value, payload
 }
 
 function Graficos({ resultado }) {
+  const { preferencias } = usePreferencias();
+  const graficosAcessiveis = preferencias.graficosAcessiveis;
+
   //sem arquivo enviado, resultado é null; o aviso vem antes para não quebrar o código de baixo
   if (!resultado) {
     return (
@@ -252,6 +265,7 @@ function Graficos({ resultado }) {
   }
 
   const g = resultado.graficos;
+  const r = g.resumo;
 
   //prepara cada lista uma vez, aqui em cima, para o JSX de baixo ficar limpo
   const porServico = paraLista(g.custo_por_servico);
@@ -271,7 +285,7 @@ function Graficos({ resultado }) {
     .sort((a, b) => b.valor - a.valor)
     .map((d, i) => ({
       ...d,
-      rotulo: `${d.nome} (${formatar(d.valor)})`,
+      rotulo: `${d.nome} (${formatar(d.valor, r?.moeda)})`,
       fill: PALETA[i % PALETA.length],
     }));
 
@@ -282,8 +296,6 @@ function Graficos({ resultado }) {
     valor: d.valor,
     fill: PALETA[i % PALETA.length],
   }));
-
-  const r = g.resumo;
 
   return (
     <section>
@@ -327,7 +339,16 @@ function Graficos({ resultado }) {
               <XAxis dataKey="nome" stroke="var(--cor-texto)" interval={0} angle={-23} textAnchor="end" height={90} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} />
               <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
               <Tooltip {...propsTooltip} />
-              <Bar dataKey="valor" name="Custo" fill="#a63fb8" maxBarSize={48} radius={[6, 6, 0, 0]} />
+              <Bar dataKey="valor" name="Custo" fill="#a63fb8" maxBarSize={48} radius={[6, 6, 0, 0]}>
+                {graficosAcessiveis && (
+                  <LabelList
+                    dataKey="valor"
+                    position="top"
+                    formatter={(valor) => formatar(valor, r?.moeda)}
+                    style={{ fill: "var(--cor-texto)", fontSize: 11 }}
+                  />
+                )}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </CartaoGrafico>
@@ -356,7 +377,24 @@ function Graficos({ resultado }) {
               <YAxis stroke="var(--cor-texto)" width={80} tick={{ fill: "var(--cor-texto)", fontSize: 11 }} tickFormatter={(v) => formatar(v)} />
               <Tooltip {...propsTooltip} />
               {/*monotone deixa a linha curva e suave, em vez de pontiaguda*/}
-              <Area type="monotone" dataKey="valor" name="Custo" stroke="#d37be0" strokeWidth={2} fill="url(#degrade)" />
+              <Area
+                type="monotone"
+                dataKey="valor"
+                name="Custo"
+                stroke="#d37be0"
+                strokeWidth={2}
+                fill="url(#degrade)"
+                dot={graficosAcessiveis ? { r: 4 } : false}
+              >
+                {graficosAcessiveis && (
+                  <LabelList
+                    dataKey="valor"
+                    position="top"
+                    formatter={(valor) => formatar(valor, r?.moeda)}
+                    style={{ fill: "var(--cor-texto)", fontSize: 10 }}
+                  />
+                )}
+              </Area>
             </AreaChart>
           </ResponsiveContainer>
         </CartaoGrafico>
@@ -391,6 +429,12 @@ function Graficos({ resultado }) {
                 verticalAlign="bottom"
                 align="center"
                 iconSize={10}
+                formatter={(nome) => {
+                  const item = porCategoria.find((d) => d.nome === nome);
+                  return graficosAcessiveis && item
+                    ? `${nome} — ${formatar(item.valor, r?.moeda)}`
+                    : nome;
+                }}
                 wrapperStyle={{
                   color: "var(--cor-texto)",
                   fontSize: "12px",
@@ -420,6 +464,15 @@ function Graficos({ resultado }) {
                 {porCobranca.map((d, i) => (
                   <Cell key={i} fill={d.valor < 0 ? "#f15bb5" : "#a63fb8"} />
                 ))}
+
+                {graficosAcessiveis && (
+                  <LabelList
+                    dataKey="valor"
+                    position="right"
+                    formatter={(valor) => formatar(valor, r?.moeda)}
+                    style={{ fill: "var(--cor-texto)", fontSize: 10 }}
+                  />
+                )}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -456,7 +509,16 @@ function Graficos({ resultado }) {
           minimo={2}
         >
           <ResponsiveContainer width="100%" height={360}>
-            <Treemap data={tiposTreemap} dataKey="valor" content={<CelulaTreemap />}>
+            <Treemap
+              data={tiposTreemap}
+              dataKey="valor"
+              content={
+                <CelulaTreemap
+                  mostrarValor={graficosAcessiveis}
+                  moeda={r?.moeda}
+                />
+              }
+            >
               <Tooltip {...propsTooltip} />
             </Treemap>
           </ResponsiveContainer>
@@ -494,21 +556,23 @@ function Graficos({ resultado }) {
                 }}
                 formatter={(value, entry) => {
                   const completo = entry?.payload?.nomeCompleto || value;
-                  const valorFormatado = formatar(entry?.payload?.valor || 0);
+                  const valorFormatado = formatar(entry?.payload?.valor || 0, r?.moeda);
+
                   return (
                     <span
-                      title={`${completo} (${valorFormatado})`}
+                      title={completo}
                       style={{
                         color: "var(--cor-texto)",
                         display: "inline-block",
-                        maxWidth: "160px",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
+                        maxWidth: "180px",
+                        whiteSpace: "normal",
+                        overflowWrap: "anywhere",
                         verticalAlign: "middle",
                       }}
                     >
-                      {value}
+                      {graficosAcessiveis
+                        ? `${completo} — ${valorFormatado}`
+                        : value}
                     </span>
                   );
                 }}
@@ -534,6 +598,16 @@ function Graficos({ resultado }) {
               <Radar dataKey="valor" name="Custo" stroke="#d37be0" fill="#a63fb8" fillOpacity={0.5} />
             </RadarChart>
           </ResponsiveContainer>
+          {graficosAcessiveis && (
+            <ul className="grafico__lista-valores">
+              {porTag.map((item, i) => (
+                <li key={i}>
+                  <span>{item.nome}</span>
+                  <strong>{formatar(item.valor, r?.moeda)}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
         </CartaoGrafico>
       </div>
     </section>
