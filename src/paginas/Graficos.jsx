@@ -465,7 +465,7 @@ function Graficos({ resultado }) {
         {/*3. rosca: proporção por categoria (é um PieChart com innerRadius, o "buraco" do meio)*/}
         <CartaoGrafico
           titulo="Custo por categoria de serviço (EffectiveCost)"
-          resumo="Mostra a participação de cada categoria de serviço no custo."
+          resumo="Compara categorias de uso com custo positivo; valores zero ou negativos não aparecem nesta rosca."
           info="Agrupa os gastos por categoria (como computação, armazenamento ou rede) no padrão FOCUS. Facilita entender qual tipo de infraestrutura pesa mais no orçamento entre diferentes provedores."
           dados={porCategoria}
           moeda={r?.moeda}
@@ -574,7 +574,7 @@ function Graficos({ resultado }) {
         {/*minimo={2}: com um retângulo só o treemap vira um bloco gigante, então pedimos pelo menos 2*/}
         <CartaoGrafico
           titulo="Custo por tipo de recurso (EffectiveCost)"
-          resumo="Compara a participação dos tipos de recurso no custo total."
+          resumo="Compara tipos de recurso com EffectiveCost positivo; valores zero ou negativos não aparecem neste treemap."
           info="Apresenta a proporção de gastos por tipo específico de recurso (como máquinas virtuais, bancos ou volumes). Ajuda a localizar quais tipos de recurso geram mais despesa."
           dados={tiposTreemap}
           moeda={r?.moeda}
