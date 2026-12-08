@@ -6,6 +6,7 @@ import { chamarApi } from "../lib/api";
 //limite do plano grátis do supabase storage (50 MB por arquivo)
 //validar aqui avisa o usuário na hora, sem esperar o envio falhar lá na frente
 const LIMITE_MB = 50;
+const EXTENSOES_ACEITAS = [".csv", ".parquet", ".xlsx", ".json"];
 
 //os formatos de cada provedor que o back reconhece; viram "chips" em vez de uma frase longa
 const FORMATOS_SUPORTADOS = [
@@ -71,7 +72,7 @@ function ResultadoConversao({ resultado }) {
       <div className="inicio__paineis">
         {identificadas && (
           <div className="inicio__painel">
-            <h3>Colunas do seu CSV</h3>
+            <h3>Colunas do seu arquivo</h3>
             {identificadas.length === 0 ? (
               <p className="dica">Nenhuma coluna foi reconhecida.</p>
             ) : (
@@ -146,9 +147,10 @@ function Inicio({ resultado, setResultado }) {
     if (!escolhido) return;
 
     //verifica a extensão
-    if (!escolhido.name.toLowerCase().endsWith(".csv")) {
+    const nomeMinusculo = escolhido.name.toLowerCase();
+    if (!EXTENSOES_ACEITAS.some((ext) => nomeMinusculo.endsWith(ext))) {
       setArquivo(null);
-      setErro("Envie um arquivo com extensão .csv");
+      setErro("Envie um arquivo .csv, .parquet, .xlsx ou .json");
       return;
     }
 
@@ -226,7 +228,7 @@ function Inicio({ resultado, setResultado }) {
         >
           <input
             type="file"
-            accept=".csv"
+            accept=".csv,.parquet,.xlsx,.json"
             className="inicio__input"
             onChange={escolherArquivo}
           />
@@ -234,9 +236,9 @@ function Inicio({ resultado, setResultado }) {
             <Upload size={20} aria-hidden="true" />
           </span>
           <span className="inicio__zona-texto">
-            <strong>Escolher arquivo</strong> ou arraste o CSV até aqui
+            <strong>Escolher arquivo</strong> ou arraste até aqui
           </span>
-          <span className="dica">Arquivos .csv de até {LIMITE_MB} MB</span>
+          <span className="dica">Arquivos .csv, .parquet, .xlsx ou .json de até {LIMITE_MB} MB</span>
         </label>
 
         {/*exibe o arquivo escolhido*/}

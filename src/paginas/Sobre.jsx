@@ -25,12 +25,12 @@ const PASSOS = [
   {
     passo: "4",
     titulo: "Explorar Dados",
-    descricao: "Analise a tabela com dados normalizados e aplique filtros na aba Dados.",
+    descricao: "Analise a tabela com dados padronizados.",
   },
   {
     passo: "5",
     titulo: "Visualizar Gráficos",
-    descricao: "Examine gráficos de custos consolidados e tendências em Gráficos.",
+    descricao: "Visualize em gráficos os custos do último arquivo enviado.",
   },
 ];
 
