@@ -1,15 +1,23 @@
 /* ---------- gráficos e resumo ---------- */
 
+/* Tipografia dos gráficos: acompanha as preferências de acessibilidade */
+.graficos__grade {
+  --grafico-fonte: 0.75rem;
+  --grafico-fonte-pequena: 0.6875rem;
+  --grafico-linha: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
+}
+
 /* grade dos gráficos: 2 colunas quando cabe, 1 coluna em tela estreita */
 .graficos__grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  align-items: start;
   gap: 20px;
   margin-top: 20px;
 }
 
 /* previne que qualquer gráfico vaze ou quebre o grid */
-.graficos__grade > .cartao-vidro {
+.graficos__grade>.cartao-vidro {
   min-width: 0;
   overflow: hidden;
   display: flex;
@@ -21,7 +29,7 @@
   grid-column: 1 / -1;
 }
 
-@media (max-width: 600px) {
+@container (max-width: 600px) {
   .graficos__grade {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -40,14 +48,181 @@
   font-size: 0.8rem;
   color: var(--cor-texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: calc(0.05em + var(--esp-letra));
 }
 
 .resumo__numero {
   display: block;
   margin-top: 6px;
   font-size: 1.4rem;
-  color: #ffffff;
+  color: var(--cor-texto-forte);
   font-weight: 700;
 }
 
+/* cabeçalho do cartão de gráfico com botão de informação */
+.grafico__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.grafico__cabecalho h2 {
+  margin: 0;
+}
+
+.cartao-vidro .grafico__resumo {
+  margin: 0 0 0.85rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
+}
+
+.grafico__info-botao {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.22 * var(--vidro-forca)));
+  background: rgba(var(--vidro-rgb), calc(0.06 * var(--vidro-forca)));
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.grafico__info-botao:hover,
+.grafico__info-botao[aria-expanded="true"] {
+  background: rgba(152, 51, 175, 0.35);
+  border-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.cartao-vidro .grafico__info-painel {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(178, 74, 130, 0.35);
+  background: rgba(var(--profundo-rgb), 0.55);
+  color: var(--cor-texto);
+  font-size: 0.85rem;
+  line-height: max(calc(1.5 * var(--esp-linha)), var(--esp-linha-min));
+}
+
+
+/* Botão para alternar entre gráfico e tabela */
+.grafico__tabela-botao {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  border-radius: 12px;
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
+  color: var(--cor-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.grafico__tabela-botao:hover {
+  border-color: rgba(var(--vidro-rgb), calc(0.2 * var(--vidro-forca)));
+  background: rgba(var(--vidro-rgb), calc(0.08 * var(--vidro-forca)));
+}
+
+.grafico__detalhes {
+  margin-top: 0.75rem;
+}
+
+/* Área da tabela alternativa */
+.tabela-grafico__rolagem {
+  width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.tabela-grafico__rolagem table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-grafico__rolagem caption {
+  padding: 0.6rem;
+  color: var(--cor-texto-forte);
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabela-grafico__rolagem th,
+.tabela-grafico__rolagem td {
+  padding: 0.65rem;
+  border: 1px solid rgba(var(--vidro-rgb), 0.2);
+  color: var(--cor-texto);
+  text-align: left;
+}
+
+.tabela-grafico__rolagem th {
+  background: rgba(152, 51, 175, 0.2);
+}
+
+.grafico__lista-valores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico__lista-valores li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--grafico-grade);
+  border-radius: 8px;
+  color: var(--cor-texto);
+}
+
+.grafico__lista-valores strong {
+  flex-shrink: 0;
+}
+
+/* Área visual dos gráficos */
+.grafico__visual {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Textos gerados pelas legendas do Recharts */
+.grafico__visual .recharts-legend-wrapper {
+  max-width: 100%;
+  overflow: visible;
+}
+
+.grafico__visual .recharts-legend-item-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: var(--grafico-linha);
+  letter-spacing: var(--esp-letra);
+  word-spacing: var(--esp-palavra);
+}
+
+/* Evita que a grade force cartões maiores que o espaço disponível */
+.graficos__grade {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+/* Permite que os conteúdos internos encolham sem vazar do cartão */
+.graficos__grade>.cartao-vidro,
+.grafico__visual {
+  min-width: 0;
+}

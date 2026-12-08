@@ -13,21 +13,21 @@ function LandingPage() {
           <span><strong>FOCUS</strong> Multi-Cloud</span>
         </Link>
         <nav className="landing__links" aria-label="Navegação principal">
-          <Link className="landing__entrar" to="/app">Entrar <ArrowRight size={15} /></Link>
+          <Link className="landing__entrar" to="/app">Entrar <ArrowRight size={15} aria-hidden="true" /></Link>
         </nav>
       </header>
 
       <section className="landing__hero">
         <div className="landing__texto">
-          <div className="landing__selo"><span /> FinOps para ambientes multi-cloud</div>
+          <div className="landing__selo"><span aria-hidden="true" /> FinOps para ambientes multi-cloud</div>
           <h1>Seus custos de nuvem, <em>em um só formato.</em></h1>
           <p className="landing__descricao">
             Compare gastos entre provedores sem perder tempo traduzindo relatórios diferentes.
             Envie seu CSV e explore os dados no padrão aberto FOCUS.
           </p>
           <div className="landing__acoes">
-            <Link to="/app" className="landing__botao">Começar agora <ArrowRight size={17} /></Link>
-            <a href="#como-funciona" className="landing__link-secundario">Conhecer o projeto <ArrowDown size={15} /></a>
+            <Link to="/app" className="landing__botao">Começar agora <ArrowRight size={17} aria-hidden="true" /></Link>
+            <a href="#como-funciona" className="landing__link-secundario">Conhecer o projeto <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
           <div className="landing__provedores" aria-label="Provedores suportados">
             <span>Compatível com</span>
@@ -36,9 +36,9 @@ function LandingPage() {
         </div>
 
         <div className="landing__visual" role="img" aria-label="Prévia ilustrativa de custos padronizados, gráfico e colunas FOCUS">
-          <div className="landing__orb landing__orb--um" />
-          <div className="landing__orb landing__orb--dois" />
-          <div className="landing__janela">
+          <div className="landing__orb landing__orb--um" aria-hidden="true" />
+          <div className="landing__orb landing__orb--dois" aria-hidden="true" />
+          <div className="landing__janela" aria-hidden="true">
             <div className="landing__janela-topo">
               <div className="landing__janela-marca"><img src={logoNuvem} alt="" /><span>Visão geral</span></div>
               <span className="landing__janela-periodo">Arquivo processado</span>
@@ -63,7 +63,7 @@ function LandingPage() {
               </div>
             </div>
           </div>
-          <div className="landing__nota"><span className="landing__nota-icone"><FileUp size={17} /></span><span><strong>Do CSV à análise</strong><small>Em poucos passos</small></span><Check className="landing__nota-check" size={17} /></div>
+          <div className="landing__nota" aria-hidden="true"><span className="landing__nota-icone"><FileUp size={17} /></span><span><strong>Do CSV à análise</strong><small>Em poucos passos</small></span><Check className="landing__nota-check" size={17} /></div>
         </div>
       </section>
 
@@ -73,12 +73,12 @@ function LandingPage() {
       </section>
 
       <section className="landing__recursos" id="recursos" aria-label="Etapas de uso">
-        <article className="landing__recurso"><span className="landing__recurso-numero">01</span><div className="landing__recurso-icone"><FileUp size={19} /></div><h3>Envie seu arquivo</h3><p>Comece com um CSV de custos exportado do seu provedor de nuvem.</p></article>
-        <article className="landing__recurso"><span className="landing__recurso-numero">02</span><div className="landing__recurso-icone"><Cloud size={19} /></div><h3>Padronize os dados</h3><p>Os campos são organizados no padrão FOCUS para facilitar comparações.</p></article>
-        <article className="landing__recurso"><span className="landing__recurso-numero">03</span><div className="landing__recurso-icone"><Table2 size={19} /></div><h3>Explore os resultados</h3><p>Consulte os dados em tabelas e gráficos, em um só espaço de trabalho.</p></article>
+        <article className="landing__recurso"><span className="landing__recurso-numero">01</span><div className="landing__recurso-icone" aria-hidden="true"><FileUp size={19} /></div><h3>Envie seu arquivo</h3><p>Comece com um CSV de custos exportado do seu provedor de nuvem.</p></article>
+        <article className="landing__recurso"><span className="landing__recurso-numero">02</span><div className="landing__recurso-icone" aria-hidden="true"><Cloud size={19} /></div><h3>Padronize os dados</h3><p>Os campos são organizados no padrão FOCUS para facilitar comparações.</p></article>
+        <article className="landing__recurso"><span className="landing__recurso-numero">03</span><div className="landing__recurso-icone" aria-hidden="true"><Table2 size={19} /></div><h3>Explore os resultados</h3><p>Consulte os dados em tabelas e gráficos, em um só espaço de trabalho.</p></article>
       </section>
 
-      <footer className="landing__rodape"><Link className="landing__marca" to="/"><img src={logoNuvem} alt="" /><span><strong>FOCUS</strong> Multi-Cloud</span></Link><span>Projeto acadêmico de FinOps • FOCUS Multi-Cloud</span><a href="#topo">Voltar ao topo <ArrowRight size={14} /></a></footer>
+      <footer className="landing__rodape"><Link className="landing__marca" to="/"><img src={logoNuvem} alt="" /><span><strong>FOCUS</strong> Multi-Cloud</span></Link><span>Projeto acadêmico de FinOps • FOCUS Multi-Cloud</span><a href="#topo">Voltar ao topo <ArrowRight size={14} aria-hidden="true" /></a></footer>
     </main>
   );
 }

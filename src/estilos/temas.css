@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Aparência e texto: ajustes que não cabem só em variáveis
+   fica por último no index.css, para ganhar das regras das páginas
+   ========================================================================== */
+
+:root {
+  /* cores usadas pelos gráficos */
+  --grafico-cor-1: #a63fb8;
+  --grafico-cor-2: #d37be0;
+  --grafico-cor-3: #7b2cbf;
+  --grafico-cor-4: #e0aaff;
+  --grafico-cor-5: #9d4edd;
+  --grafico-cor-6: #c77dff;
+  --grafico-cor-7: #f15bb5;
+  --grafico-cor-8: #5a189a;
+
+  --grafico-cor-negativo: #f15bb5;
+  --grafico-texto-interno: #ffffff;
+
+  --grafico-tooltip-fundo: #2a0a3d;
+  --grafico-tooltip-texto: #ffffff;
+  --grafico-tooltip-borda: #a63fb8;
+}
+
+/* ---------- tamanho da fonte ---------- */
+
+/* todos os tamanhos do site estão em rem, e 1rem é o tamanho da fonte da tag <html>
+   então mudar só essa linha muda o texto do site inteiro
+   é em porcentagem (e não em px) para respeitar o tamanho que a pessoa já configurou no navegador */
+:root[data-fonte="pequeno"] {
+  font-size: 87.5%;
+}
+
+:root[data-fonte="grande"] {
+  font-size: 112.5%;
+}
+
+:root[data-fonte="muito-grande"] {
+  font-size: 125%;
+}
+
+/* ---------- tema claro ---------- */
+
+/* o fundo escuro usa brilhos roxos fortes; no claro eles viram só um toque de cor */
+:root[data-tema="claro"] body {
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(152, 51, 175, 0.16), transparent 55%),
+    radial-gradient(ellipse at 95% 100%, rgba(178, 74, 130, 0.12), transparent 50%),
+    linear-gradient(rgba(95, 45, 145, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 45, 145, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+/* a sombra preta forte do vidro escuro pesa demais num fundo claro */
+:root[data-tema="claro"] .sidebar {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 30px rgba(43, 18, 76, 0.14);
+}
+
+:root[data-tema="claro"] .cartao-vidro {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 6px 18px rgba(43, 18, 76, 0.1);
+}
+
+:root[data-tema="claro"] .inicio {
+  --cor-sucesso: #15803d;
+}
+
+:root[data-tema="claro"] .inicio__painel {
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
+}
+
+:root[data-tema="claro"] .inicio__origem,
+:root[data-tema="claro"] .inicio__focus,
+:root[data-tema="claro"] .inicio__botao-vidro,
+:root[data-tema="claro"] .inicio__coluna {
+  color: var(--cor-texto);
+}
+
+:root[data-tema="claro"] .inicio__coluna--vazia {
+  opacity: 1;
+}
+
+:root[data-tema="claro"] .historico__formato {
+  color: var(--cor-destaque);
+}
+
+/* a bolha do usuário precisa ser roxo sólido para o texto branco ter contraste */
+:root[data-tema="claro"] .ada__msg--usuario .ada__balao {
+  background: linear-gradient(135deg, #8a2aa3, #6f1f87);
+  color: #ffffff;
+}
+
+/* ---------- alto contraste ---------- */
+
+/* fundo liso, sem os brilhos e a grade */
+:root[data-contraste="alto"] body {
+  background-image: none;
+  background-color: var(--cor-fundo);
+}
+
+/* paleta clara e bem diferenciada sobre fundo preto */
+:root[data-contraste="alto"] {
+  --grafico-cor-1: #ffff00;
+  --grafico-cor-2: #00ffff;
+  --grafico-cor-3: #ff66ff;
+  --grafico-cor-4: #7fff00;
+  --grafico-cor-5: #ff9900;
+  --grafico-cor-6: #66aaff;
+  --grafico-cor-7: #ff6666;
+  --grafico-cor-8: #ffffff;
+
+  --grafico-cor-negativo: #ff6666;
+  --grafico-texto-interno: #000000;
+
+  --grafico-tooltip-fundo: #000000;
+  --grafico-tooltip-texto: #ffffff;
+  --grafico-tooltip-borda: #ffffff;
+}
+
+:root[data-tema="claro"][data-contraste="alto"] {
+  /* paleta escura e diferenciada sobre fundo branco */
+  --grafico-cor-1: #6b4200;
+  --grafico-cor-2: #005a70;
+  --grafico-cor-3: #72006b;
+  --grafico-cor-4: #285c00;
+  --grafico-cor-5: #9c3500;
+  --grafico-cor-6: #003c91;
+  --grafico-cor-7: #990000;
+  --grafico-cor-8: #333333;
+
+  --grafico-cor-negativo: #990000;
+  --grafico-texto-interno: #ffffff;
+
+  --grafico-tooltip-fundo: #ffffff;
+  --grafico-tooltip-texto: #000000;
+  --grafico-tooltip-borda: #000000;
+}
+
+/* sem desfoque, sombras nem brilhos
+   as bordas de tudo viram linhas firmes: sem o vidro, são elas que mostram onde cada bloco começa e termina
+   o !important é de propósito: este modo precisa vencer qualquer estilo de página */
+:root[data-contraste="alto"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-width: 2px !important;
+  border-color: var(--cor-borda) !important;
+}
+
+:root[data-contraste="alto"] .sidebar::before {
+  display: none;
+}
+
+/* o !important acima também engrossou as linhas da tabela; elas voltam a ser finas */
+:root[data-contraste="alto"] .tabela :is(th, td) {
+  border-width: 0 0 1px !important;
+}
+
+/* o contorno de foco (navegação por teclado) fica mais grosso e numa cor que não existe no resto do site */
+:root[data-contraste="alto"] :focus-visible,
+:root[data-contraste="alto"] .pref__opcao input:focus-visible+.pref__opcao-visual {
+  outline: 3px solid var(--cor-foco) !important;
+  outline-offset: 3px;
+}
+
+/* o título do cartão e o logo usavam o roxo da marca, que não tem contraste suficiente */
+:root[data-contraste="alto"] .cartao-vidro h2 {
+  color: var(--cor-texto);
+}
+
+:root[data-contraste="alto"] .logo__focus {
+  background: none;
+  color: var(--cor-texto);
+}
+
+/* tudo que tinha fundo roxo sólido: roxo bem escuro com texto branco */
+:root[data-contraste="alto"] :is(.botao:not(:disabled),
+  .ada__enviar,
+  .inicio__zona-icone,
+  .passo-card__numero,
+  .criador__avatar,
+  .menu__item--ativo .menu__quadrado,
+  .pref__opcao input:checked + .pref__opcao-visual,
+  .pref__chave:checked,
+  .ada__msg--usuario .ada__balao) {
+  background: var(--cor-preenchimento) !important;
+  color: #ffffff !important;
+}
+
+/* o item da página atual no menu inverte as cores, em vez de depender só do roxo */
+:root[data-contraste="alto"] .menu__item--ativo {
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+/* a conversa aberta na lista da Ada ganha uma borda lateral grossa */
+:root[data-contraste="alto"] .ada__item--ativo {
+  border-left-width: 8px !important;
+}
+
+/* o que está desabilitado fica com borda tracejada, para não depender só de ficar apagado */
+:root[data-contraste="alto"] :disabled {
+  border-style: dashed !important;
+}
+
+/* ---------- espaçamento dos textos ---------- */
+
+/* espaço extra entre parágrafos e blocos de texto seguidos (só nos níveis médio e amplo, para o padrão continuar igual) */
+:root:is([data-espacamento="medio"], [data-espacamento="amplo"]) :is(p, ul, ol)+ :is(p, ul, ol) {
+  margin-top: var(--esp-paragrafo);
+}

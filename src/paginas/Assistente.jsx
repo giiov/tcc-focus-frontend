@@ -1,10 +1,12 @@
 import AdaMascote from "../componentes/AdaMascote";
 import { useAuth } from "../contexto/AuthContext";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   Check,
+  Paperclip,
   Pencil,
   Plus,
   Send,
@@ -18,6 +20,13 @@ const SUGESTOES = [
   "O que é o padrão FOCUS?",
   "Qual a diferença entre BilledCost e EffectiveCost?",
   "Como mapear as colunas de um provedor novo para o FOCUS?",
+];
+
+// perguntas prontas para uma conversa criada a partir de um arquivo do histórico
+const SUGESTOES_ARQUIVO = [
+  "Faça um resumo do meu arquivo.",
+  "Quais serviços são os mais caros?",
+  "Há créditos ou descontos neste arquivo?",
 ];
 
 function Assistente() {
@@ -34,6 +43,11 @@ function Assistente() {
   const [texto, setTexto] = useState("");
 
   const { usuario } = useAuth();
+
+  // vindo do Histórico, a navegação traz o id da conversa recém-criada
+  const location = useLocation();
+  const navigate = useNavigate();
+  const conversaInicial = location.state?.conversaId;
 
   // estados de carregamento
   const [carregando, setCarregando] = useState(false);
@@ -77,6 +91,16 @@ function Assistente() {
   useEffect(() => {
     carregarConversas();
   }, [carregarConversas]);
+
+  // abre a conversa criada pelo Histórico e limpa o state, para um F5 não reabri-la
+  useEffect(() => {
+    if (!conversaInicial) return;
+
+    selecionarConversa({ id: conversaInicial });
+    navigate(location.pathname, { replace: true, state: null });
+    // roda só quando chega um id novo; selecionarConversa não precisa estar na lista
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversaInicial]);
 
   // rola até a última mensagem
   useEffect(() => {
@@ -335,6 +359,11 @@ function Assistente() {
     }
   }
 
+  // a conversa aberta tem um arquivo vinculado?
+  const conversaAtual = conversas.find((conversa) => conversa.id === conversaId);
+  const comArquivo = Boolean(conversaAtual?.conversao_id);
+  const sugestoes = comArquivo ? SUGESTOES_ARQUIVO : SUGESTOES;
+
   function aoEnviar(evento) {
     evento.preventDefault();
     perguntar(texto);
@@ -372,7 +401,7 @@ function Assistente() {
               aria-label="Nova conversa"
               title="Nova conversa"
             >
-              <Plus size={19} />
+              <Plus size={19} aria-hidden="true" />
             </button>
           </div>
 
@@ -382,7 +411,7 @@ function Assistente() {
             onClick={criarConversa}
             disabled={criando || carregando}
           >
-            <Plus size={17} />
+            <Plus size={17} aria-hidden="true" />
             Nova conversa
           </button>
 
@@ -436,7 +465,7 @@ function Assistente() {
                       aria-label="Salvar título"
                       title="Salvar"
                     >
-                      <Check size={16} />
+                      <Check size={16} aria-hidden="true" />
                     </button>
 
                     <button
@@ -445,7 +474,7 @@ function Assistente() {
                       aria-label="Cancelar edição"
                       title="Cancelar"
                     >
-                      <X size={16} />
+                      <X size={16} aria-hidden="true" />
                     </button>
                   </form>
                 ) : (
@@ -455,9 +484,22 @@ function Assistente() {
                       className="ada__item-titulo"
                       onClick={() => selecionarConversa(conversa)}
                       title={conversa.titulo}
+                      aria-current={conversaId === conversa.id ? "true" : undefined}
                       disabled={carregando}
                     >
-                      <span>{conversa.titulo}</span>
+                      <span>
+                        {conversa.conversao_id && (
+                          <>
+                            <Paperclip
+                              size={13}
+                              className="ada__clipe"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Conversa com arquivo: </span>
+                          </>
+                        )}
+                        {conversa.titulo}
+                      </span>
                     </button>
 
                     <div className="ada__item-acoes">
@@ -468,7 +510,7 @@ function Assistente() {
                         title="Renomear"
                         disabled={Boolean(operacaoId)}
                       >
-                        <Pencil size={15} />
+                        <Pencil size={15} aria-hidden="true" />
                       </button>
 
                       <button
@@ -478,7 +520,7 @@ function Assistente() {
                         title="Excluir"
                         disabled={Boolean(operacaoId) || carregando}
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </>
@@ -506,6 +548,7 @@ function Assistente() {
             className="cartao-vidro ada__conversa"
             ref={conversaRef}
             aria-live="polite"
+            aria-busy={carregando || carregandoHistorico}
           >
             {carregandoHistorico && (
               <div className="ada__vazio">
@@ -520,11 +563,13 @@ function Assistente() {
                 <AdaMascote tamanho="grande" />
 
                 <p>
-                  Pergunte sobre FinOps, o padrão FOCUS ou as colunas de custo.
+                  {comArquivo
+                    ? "Pergunte sobre o arquivo que você converteu."
+                    : "Pergunte sobre FinOps, o padrão FOCUS ou as colunas de custo."}
                 </p>
 
                 <div className="ada__sugestoes">
-                  {SUGESTOES.map((sugestao) => (
+                  {sugestoes.map((sugestao) => (
                     <button
                       key={sugestao}
                       type="button"
@@ -541,13 +586,17 @@ function Assistente() {
             {mensagens.map((mensagem, i) =>
               mensagem.role === "user" ? (
                 <div key={i} className="ada__msg ada__msg--usuario">
-                  <div className="ada__balao">{mensagem.content}</div>
+                  <div className="ada__balao">
+                    <span className="sr-only">Você disse: </span>
+                    {mensagem.content}
+                  </div>
                 </div>
               ) : (
                 <div key={i} className="ada__msg ada__msg--ada">
                   <AdaMascote />
 
                   <div className="ada__balao">
+                    <span className="sr-only">Ada respondeu: </span>
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {mensagem.content}
                     </ReactMarkdown>

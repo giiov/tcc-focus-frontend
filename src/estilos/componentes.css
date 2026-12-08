@@ -40,15 +40,15 @@
   position: relative;
   background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.35 * var(--vidro-forca)));
   border-radius: 9999px;
   padding: 0.7rem 1.6rem;
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em + var(--esp-letra));
   cursor: pointer;
   box-shadow:
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 1.5px 1px 0 rgba(var(--vidro-rgb), calc(0.6 * var(--vidro-forca))),
     0 8px 20px rgba(152, 51, 175, 0.35);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -58,22 +58,22 @@
   transform: translateY(-1px);
   filter: brightness(1.15);
   box-shadow:
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 1.5px 1px 0 rgba(var(--vidro-rgb), calc(0.8 * var(--vidro-forca))),
     0 12px 28px rgba(152, 51, 175, 0.5);
 }
 
 .botao:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 1px 1px 0 rgba(var(--vidro-rgb), calc(0.5 * var(--vidro-forca))),
     0 4px 12px rgba(152, 51, 175, 0.4);
 }
 
 /* botão desabilitado em vidro escuro legível, sem sumir no fundo */
 .botao:disabled {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(230, 198, 219, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
+  color: rgba(var(--texto-rgb), 0.45);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   box-shadow: none;
   cursor: not-allowed;
   transform: none;
@@ -88,9 +88,9 @@ input[type="file"] {
 }
 
 input[type="file"]::file-selector-button {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca))) 0%, rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca))) 100%);
+  color: var(--cor-texto-forte);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.25 * var(--vidro-forca)));
   border-radius: 9999px;
   padding: 0.5rem 1.15rem;
   margin-right: 1rem;
@@ -98,13 +98,13 @@ input[type="file"]::file-selector-button {
   font: inherit;
   font-weight: 500;
   font-size: 0.88rem;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 1px rgba(var(--vidro-rgb), calc(0.4 * var(--vidro-forca)));
   transition: all 0.2s ease;
 }
 
 input[type="file"]::file-selector-button:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(var(--vidro-rgb), calc(0.18 * var(--vidro-forca)));
+  border-color: rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca)));
 }
 
 /* ---------- títulos de página ---------- */
@@ -124,15 +124,15 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 16px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.015) 45%,
-    rgba(255, 255, 255, 0.05) 100%
+    rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
+    rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
+    rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%
   );
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.35 * var(--vidro-forca))),
     0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -140,7 +140,7 @@ input[type="file"]::file-selector-button:hover {
   margin: 0 0 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: calc(0.12em + var(--esp-letra));
   text-transform: uppercase;
   color: var(--cor-primaria);
 }
@@ -148,7 +148,7 @@ input[type="file"]::file-selector-button:hover {
 .cartao-vidro p {
   margin: 0;
   font-size: 0.95rem;
-  line-height: 1.65;
+  line-height: max(calc(1.65 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 /* ── PERFIL ───────────────────────────────────────────── */
@@ -167,7 +167,7 @@ input[type="file"]::file-selector-button:hover {
   font-weight: 600;
   color: var(--cor-texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: calc(0.05em + var(--esp-letra));
 }
 
 /*valor estático (e-mail)*/
@@ -178,7 +178,7 @@ input[type="file"]::file-selector-button:hover {
 
 /*caixinha de seleção de cargo*/
 .perfil__select {
-  background: #2b124c;
+  background: var(--cor-fundo-secundario);
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
   color: var(--cor-texto);
@@ -188,13 +188,23 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .perfil__select:focus {
-  outline: none;
   border-color: var(--cor-primaria);
 }
 
 .perfil__select option {
-  background-color: #2b124c;
-  color: #e6c6db;
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto);
+}
+
+.perfil__grupo-provedores {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.perfil__grupo-provedores legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
 }
 
 /*container dos checkboxes de provedores*/

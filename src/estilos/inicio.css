@@ -34,9 +34,9 @@
   gap: 0.4rem;
   padding: 1.5rem 1rem;
   text-align: center;
-  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  border: 1.5px dashed rgba(var(--vidro-rgb), calc(0.22 * var(--vidro-forca)));
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--vidro-rgb), calc(0.03 * var(--vidro-forca)));
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
@@ -72,19 +72,19 @@
   border-radius: 12px;
   color: #ffffff;
   background: linear-gradient(135deg, rgba(152, 51, 175, 0.95), rgba(95, 45, 145, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(var(--vidro-rgb), calc(0.45 * var(--vidro-forca))),
     0 4px 14px rgba(152, 51, 175, 0.45);
 }
 
 .inicio__zona-texto {
   font-size: 0.95rem;
-  line-height: 1.4;
+  line-height: max(calc(1.4 * var(--esp-linha)), var(--esp-linha-min));
 }
 
 .inicio__zona-texto strong {
-  color: #ffffff;
+  color: var(--cor-texto-forte);
 }
 
 /* ---------- arquivo escolhido ---------- */
@@ -95,9 +95,9 @@
   gap: 0.6rem;
   min-width: 0;
   padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
 }
 
 .inicio__arquivo svg {
@@ -138,8 +138,8 @@
 }
 
 .inicio__remover:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
+  color: var(--cor-texto-forte);
 }
 
 /* ---------- formatos suportados ---------- */
@@ -155,16 +155,16 @@
   margin-right: 0.25rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: calc(0.12em + var(--esp-letra));
   text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
 
 .inicio__chip {
   padding: 0.25rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.16 * var(--vidro-forca)));
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca)));
   font-size: 0.8rem;
 }
 
@@ -182,8 +182,8 @@
 
 /* versão secundária do botão: vidro neutro, para o roxo ficar só na ação principal */
 .inicio__botao-vidro {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  background: rgba(var(--vidro-rgb), calc(0.07 * var(--vidro-forca)));
+  box-shadow: inset 0 1px 1px rgba(var(--vidro-rgb), calc(0.3 * var(--vidro-forca)));
 }
 
 /* ---------- resumo da conversão ---------- */
@@ -227,15 +227,15 @@
 
 .inicio__numero {
   padding: 0.65rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--vidro-rgb), calc(0.04 * var(--vidro-forca)));
 }
 
 .inicio__numero-rotulo {
   display: block;
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em + var(--esp-letra));
   text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
@@ -245,8 +245,8 @@
   font-family: var(--fonte-titulo);
   font-size: 1.35rem;
   font-weight: 900;
-  line-height: 1.4;
-  color: #ffffff;
+  line-height: max(calc(1.4 * var(--esp-linha)), var(--esp-linha-min));
+  color: var(--cor-texto-forte);
 }
 
 .inicio__numero-valor small {
@@ -265,7 +265,7 @@
   gap: 0.8rem;
 }
 
-@media (max-width: 760px) {
+@container (max-width: 760px) {
   .inicio__paineis {
     grid-template-columns: 1fr;
   }
@@ -275,7 +275,7 @@
 .inicio__painel {
   min-width: 0;
   padding: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.12 * var(--vidro-forca)));
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.18);
 }
@@ -291,7 +291,7 @@
 .inicio__lista {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -303,13 +303,11 @@
   grid-template-columns: minmax(0, min(16rem, 45%)) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
-  padding: 0.3rem 0.4rem;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca)));
   border-radius: 8px;
+  background: rgba(var(--vidro-rgb), calc(0.025 * var(--vidro-forca)));
   font-size: 0.78rem;
-}
-
-.inicio__par:hover {
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .inicio__par svg {
@@ -329,36 +327,50 @@
 
 .inicio__focus {
   font-weight: 600;
-}
-
-.inicio__colunas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.inicio__coluna {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9999px;
-  font-size: 0.74rem;
-  color: var(--cor-texto-suave);
-}
-
-/* coluna que saiu com dados: roxa e com o check */
-.inicio__coluna--ok {
-  border-color: rgba(152, 51, 175, 0.7);
-  background: rgba(152, 51, 175, 0.22);
   color: #ffffff;
 }
 
-/* coluna sem dados neste arquivo: apagada e tracejada */
+.inicio__colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.45rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio__coluna {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.15rem 0;
+  font-size: 0.78rem;
+}
+
+.inicio__coluna svg {
+  flex-shrink: 0;
+}
+
+.inicio__coluna span:not(.sr-only) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* coluna que saiu com dados: texto claro e check na cor de destaque */
+.inicio__coluna--ok {
+  color: var(--cor-texto-forte);
+}
+
+.inicio__coluna--ok svg {
+  color: var(--cor-destaque);
+}
+
+/* coluna sem dados neste arquivo: apagada e com X */
 .inicio__coluna--vazia {
-  border-style: dashed;
-  opacity: 0.55;
+  color: var(--cor-texto-suave);
+  opacity: 0.48;
 }
 
 /* o seletor mais longo é preciso porque ".cartao-vidro p" (tamanho 0.95rem) tem mais força que a classe sozinha */

@@ -30,10 +30,10 @@ function ResultadoConversao({ resultado }) {
   );
 
   return (
-    <div className="cartao-vidro inicio__cartao">
+    <div className="cartao-vidro inicio__cartao" role="region" aria-label="Resultado da conversão">
       <div className="inicio__topo">
         <span className="inicio__ok">
-          <CircleCheck size={20} />
+          <CircleCheck size={20} aria-hidden="true" />
         </span>
         <div className="inicio__topo-texto">
           <h2>Conversão concluída</h2>
@@ -92,35 +92,37 @@ function ResultadoConversao({ resultado }) {
 
         <div className="inicio__painel">
           <h3>Colunas do padrão FOCUS</h3>
-          <div className="inicio__colunas">
+          <ul className="inicio__colunas">
             {colunas.map((coluna) =>
               preenchidas.has(coluna) ? (
-                <span className="inicio__coluna inicio__coluna--ok" key={coluna}>
-                  <Check size={12} />
-                  {coluna}
-                </span>
+                <li className="inicio__coluna inicio__coluna--ok" key={coluna} title={coluna}>
+                  <Check size={14} aria-hidden="true" />
+                  <span>{coluna}</span>
+                </li>
               ) : (
-                <span
+                <li
                   className="inicio__coluna inicio__coluna--vazia"
                   key={coluna}
-                  title="Sem valores neste arquivo"
+                  title={`${coluna} — sem valores neste arquivo`}
                 >
-                  {coluna}
-                </span>
+                  <X size={14} aria-hidden="true" />
+                  <span>{coluna}</span>
+                  <span className="sr-only"> (sem valores neste arquivo)</span>
+                </li>
               )
             )}
-          </div>
-          <p className="dica inicio__legenda">As tracejadas não tinham dados neste arquivo.</p>
+          </ul>
+          <p className="dica inicio__legenda">As marcadas com X não tinham dados neste arquivo.</p>
         </div>
       </div>
 
       <div className="inicio__acoes">
         <Link to="/dados" className="botao botao--pequeno">
-          <Table size={15} />
+          <Table size={15} aria-hidden="true" />
           Ver dados
         </Link>
         <Link to="/graficos" className="botao botao--pequeno inicio__botao-vidro">
-          <ChartColumn size={15} />
+          <ChartColumn size={15} aria-hidden="true" />
           Ver gráficos
         </Link>
       </div>
@@ -229,7 +231,7 @@ function Inicio({ resultado, setResultado }) {
             onChange={escolherArquivo}
           />
           <span className="inicio__zona-icone">
-            <Upload size={20} />
+            <Upload size={20} aria-hidden="true" />
           </span>
           <span className="inicio__zona-texto">
             <strong>Escolher arquivo</strong> ou arraste o CSV até aqui
@@ -239,8 +241,8 @@ function Inicio({ resultado, setResultado }) {
 
         {/*exibe o arquivo escolhido*/}
         {arquivo && (
-          <div className="inicio__arquivo">
-            <FileSpreadsheet size={18} />
+          <div className="inicio__arquivo" role="status">
+            <FileSpreadsheet size={18} aria-hidden="true" />
             <span className="inicio__arquivo-nome" title={arquivo.name}>
               {arquivo.name}
             </span>
@@ -254,7 +256,7 @@ function Inicio({ resultado, setResultado }) {
               aria-label="Remover arquivo"
               title="Remover arquivo"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         )}
@@ -278,17 +280,21 @@ function Inicio({ resultado, setResultado }) {
         {/*botão de envio*/}
         <div className="inicio__acoes">
           <button
+            type="button"
             className="botao"
             onClick={enviar}
             disabled={!arquivo || enviando}
+            aria-busy={enviando}
           >
             {enviando ? "Enviando..." : "Enviar arquivo"}
           </button>
         </div>
       </div>
 
-      {/*exibe o resultado*/}
-      {resultado && <ResultadoConversao resultado={resultado} />}
+      <div aria-live="polite">
+        {/*exibe o resultado*/}
+        {resultado && <ResultadoConversao resultado={resultado} />}
+      </div>
     </section>
   );
 }

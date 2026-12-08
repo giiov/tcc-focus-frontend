@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./componentes/Layout";
 import RotaProtegida from "./componentes/RotaProtegida";
 import Assistente from "./paginas/Assistente";
@@ -34,6 +34,7 @@ function App() {
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/assistente" element={<Assistente />} />
           <Route path="/sobre" element={<Sobre />} />
+          <Route path="/preferencias" element={<Navigate to="/perfil" replace />} />
         </Route>
       </Route>
     </Routes>

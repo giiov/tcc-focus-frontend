@@ -62,19 +62,27 @@ function Dados({ resultado }) {
             Formato <strong>{formato.toUpperCase()}</strong> · mostrando {amostra.length} de {total_linhas} linhas
           </p>
 
-          <button className="botao botao--pequeno" onClick={() => baixarCsv(colunas, amostra, formato)}>
-            <Download size={15} />
+          <button type="button" className="botao botao--pequeno" onClick={() => baixarCsv(colunas, amostra, formato)}>
+            <Download size={15} aria-hidden="true" />
             Baixar CSV
           </button>
         </div>
 
         {/*a rolagem fica nesta div, e não na página inteira: a tabela tem 26 colunas e não cabe na tela*/}
-        <div className="tabela__rolagem">
+        <div
+          className="tabela__rolagem"
+          role="region"
+          aria-label="Tabela de dados no padrão FOCUS"
+          tabIndex={0}
+        >
           <table className="tabela">
+            <caption className="sr-only">
+              Formato {formato.toUpperCase()}: mostrando {amostra.length} de {total_linhas} linhas no padrão FOCUS
+            </caption>
             <thead>
               <tr>
                 {colunas.map((coluna) => (
-                  <th key={coluna}>{coluna}</th>
+                  <th key={coluna} scope="col">{coluna}</th>
                 ))}
               </tr>
             </thead>
