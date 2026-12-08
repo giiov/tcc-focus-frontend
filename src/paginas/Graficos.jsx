@@ -38,6 +38,23 @@ const PALETA = [
   "var(--grafico-cor-8)",
 ];
 
+const CORES_CATEGORIA = {
+  Compute: "var(--grafico-cor-1)",
+  Storage: "var(--grafico-cor-2)",
+  Databases: "var(--grafico-cor-3)",
+  Networking: "var(--grafico-cor-4)",
+  Analytics: "var(--grafico-cor-5)",
+  "AI and Machine Learning": "var(--grafico-cor-6)",
+  "Management and Governance": "var(--grafico-cor-7)",
+  Other: "var(--grafico-cor-8)",
+};
+
+function corDaCategoria(nome) {
+  if (CORES_CATEGORIA[nome]) return CORES_CATEGORIA[nome];
+  const codigo = [...String(nome)].reduce((total, caractere) => total + caractere.codePointAt(0), 0);
+  return PALETA[codigo % PALETA.length];
+}
+
 //estilo da caixinha que aparece ao passar o mouse: fundo escuro e texto branco para dar para ler
 const estiloTooltip = {
   background: "var(--grafico-tooltip-fundo)",
@@ -60,7 +77,11 @@ const propsTooltip = {
 //se o backend mandou null (coluna ausente no csv), devolve lista vazia, e a tela mostra "sem dados"
 function paraLista(grafico) {
   if (!grafico) return [];
-  return grafico.rotulos.map((nome, i) => ({ nome, valor: grafico.valores[i] }));
+  return grafico.rotulos.map((nome, i) => ({
+    nome,
+    nomeCompleto: grafico.rotulos_completos?.[i],
+    valor: grafico.valores[i],
+  }));
 }
 
 //formata número no padrão brasileiro: 1234.5 vira "1.234,50"
@@ -94,7 +115,7 @@ function encurtarNomeRecurso(nome) {
 
 //cartão padrão de gráfico: se não houver dados suficientes, mostra um aviso em vez de um gráfico vazio
 //"minimo" é quantos pontos o gráfico precisa para fazer sentido (área precisa de 2 dias, radar de 3 tags)
-function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe = "", children }) {
+function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe = "", semDadosTexto, children }) {
   const [tabelaAberta, setTabelaAberta] = useState(false);
   const { preferencias } = usePreferencias();
   const detalhesAbertos = preferencias.graficosAcessiveis || tabelaAberta;
@@ -132,7 +153,7 @@ function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe 
         </div>
       ) : (
         <p className="dica">
-          Sem dados suficientes neste arquivo para este gráfico.
+          {semDadosTexto || "Sem dados suficientes neste arquivo para este gráfico."}
         </p>
       )}
 
@@ -303,11 +324,10 @@ function Graficos({ resultado }) {
   //o treemap procura o texto na chave "name", por isso renomeamos nome para name
   const tiposTreemap = porTipoRecurso.map((d) => ({ name: d.nome, valor: d.valor }));
 
-  //funil: precisa estar do maior para o menor e só com valores positivos, senão o desenho não faz sentido
+  //Mantemos a ordem definida no backend (Lista, Contratado, Cobrado, Efetivo).
   //cada item recebe uma cor (fill), que é como o funil sabe pintar cada fatia
   const funil = paraLista(g.tipos_de_custo)
     .filter((d) => d.valor > 0)
-    .sort((a, b) => b.valor - a.valor)
     .map((d, i) => ({
       ...d,
       rotulo: `${d.nome} (${formatar(d.valor, r?.moeda)})`,
@@ -316,11 +336,12 @@ function Graficos({ resultado }) {
 
   //barras radiais: cada barra precisa de "name" encurtado (para a legenda) e "fill" (a cor)
   const recursos = paraLista(g.top_recursos).map((d, i) => ({
-    nomeCompleto: d.nome,
+    nomeCompleto: d.nomeCompleto || d.nome,
     name: encurtarNomeRecurso(d.nome),
     valor: d.valor,
     fill: PALETA[i % PALETA.length],
   }));
+  const funilInformativo = funil.length >= 2 && new Set(funil.map((d) => d.valor)).size > 1;
 
   return (
     <section>
@@ -331,7 +352,9 @@ function Graficos({ resultado }) {
         <div className="resumo">
           <div className="cartao-vidro">
             <span className="resumo__rotulo">Custo total</span>
-            <strong className="resumo__numero">{formatar(r.custo_total, r.moeda)}</strong>
+            <strong className="resumo__numero">
+              {r.multiplas_moedas ? "Valores em múltiplas moedas" : formatar(r.custo_total, r.moeda)}
+            </strong>
           </div>
           <div className="cartao-vidro">
             <span className="resumo__rotulo">Serviços utilizados</span>
@@ -342,17 +365,23 @@ function Graficos({ resultado }) {
             <strong className="resumo__numero">{r.servico_mais_caro ?? "-"}</strong>
           </div>
           <div className="cartao-vidro">
-            <span className="resumo__rotulo">Créditos e descontos</span>
+            <span className="resumo__rotulo">Créditos</span>
             <strong className="resumo__numero">{formatar(r.creditos, r.moeda)}</strong>
           </div>
         </div>
       )}
 
+      {r?.multiplas_moedas && (
+        <p className="dica" role="status">
+          Este arquivo contém mais de uma moeda. Os valores agregados dos gráficos não devem ser comparados como um total financeiro.
+        </p>
+      )}
+
       <div className="graficos__grade">
         {/*1. barras verticais: custo por serviço (o que você já tinha)*/}
         <CartaoGrafico
-          titulo="Custo por serviço"
-          resumo="Compara o custo total entre os serviços de nuvem no período."
+          titulo="Custo por serviço (EffectiveCost)"
+          resumo="Compara o custo efetivo amortizado entre os serviços de nuvem no período."
           info="Mostra quanto cada serviço de nuvem custou no período. Ajuda a identificar rapidamente quais serviços concentram a maior parte dos gastos para priorizar análises e otimizações."
           dados={porServico}
           moeda={r?.moeda}
@@ -365,7 +394,7 @@ function Graficos({ resultado }) {
               <YAxis
                 stroke="var(--cor-texto)"
                 width={80}
-                domain={[0, (dataMax) => dataMax * 1.15]}
+                domain={[(dataMin) => Math.min(0, dataMin * 1.15), (dataMax) => Math.max(0, dataMax * 1.15)]}
                 tick={{
                   fill: "var(--cor-texto)",
                   fontSize: 11,
@@ -389,8 +418,8 @@ function Graficos({ resultado }) {
 
         {/*2. área com degradê: evolução por dia (precisa de pelo menos 2 dias para formar uma linha)*/}
         <CartaoGrafico
-          titulo="Custo por dia"
-          resumo="Apresenta como o custo total mudou a cada dia."
+          titulo="Custo por dia (EffectiveCost)"
+          resumo="Apresenta como o custo efetivo amortizado mudou a cada dia."
           info="Exibe a evolução diária dos custos ao longo do tempo. Ajuda a detectar picos inesperados, mudanças de consumo ou o impacto de alterações feitas no ambiente."
           dados={porDia}
           moeda={r?.moeda}
@@ -412,7 +441,7 @@ function Graficos({ resultado }) {
               <Tooltip {...propsTooltip} />
               {/*monotone deixa a linha curva e suave, em vez de pontiaguda*/}
               <Area
-                type="monotone"
+                type="linear"
                 dataKey="valor"
                 name="Custo"
                 stroke="var(--grafico-cor-2)"
@@ -435,11 +464,12 @@ function Graficos({ resultado }) {
 
         {/*3. rosca: proporção por categoria (é um PieChart com innerRadius, o "buraco" do meio)*/}
         <CartaoGrafico
-          titulo="Custo por categoria de serviço"
+          titulo="Custo por categoria de serviço (EffectiveCost)"
           resumo="Mostra a participação de cada categoria de serviço no custo."
           info="Agrupa os gastos por categoria (como computação, armazenamento ou rede) no padrão FOCUS. Facilita entender qual tipo de infraestrutura pesa mais no orçamento entre diferentes provedores."
           dados={porCategoria}
           moeda={r?.moeda}
+          semDadosTexto={resultado.formato === "gcp" ? "Este provedor não informa categorias de serviço neste formato de arquivo." : undefined}
         >
           <ResponsiveContainer
             width="100%"
@@ -458,7 +488,7 @@ function Graficos({ resultado }) {
               >
                 {/*Cell pinta cada fatia com uma cor da paleta*/}
                 {porCategoria.map((_, i) => (
-                  <Cell key={i} fill={PALETA[i % PALETA.length]} stroke="none" />
+                  <Cell key={i} fill={corDaCategoria(porCategoria[i].nome)} stroke="none" />
                 ))}
               </Pie>
               <Tooltip {...propsTooltip} />
@@ -493,6 +523,7 @@ function Graficos({ resultado }) {
           info="Separa os valores pela natureza da cobrança (uso, compras de compromisso, impostos e créditos/descontos). Ajuda a diferenciar o consumo real de ajustes financeiros e descontos."
           dados={porCobranca}
           moeda={r?.moeda}
+          minimo={2}
         >
           <ResponsiveContainer width="100%" height={320}>
             {/*layout="vertical" é o que deita as barras; por isso o XAxis vira número e o YAxis vira categoria*/}
@@ -520,7 +551,7 @@ function Graficos({ resultado }) {
         </CartaoGrafico>
 
         {/*5. funil: do preço de tabela até o valor efetivamente pago*/}
-        <CartaoGrafico
+        {funilInformativo && <CartaoGrafico
           titulo="Preço de lista até o valor efetivo"
           resumo="Mostra a redução de preço desde o valor de lista até o valor efetivo."
           info="Compara o preço cheio de tabela com o valor contratado, faturado e efetivo. Mostra o quanto descontos, contratos e compromissos reduziram o custo final."
@@ -537,17 +568,18 @@ function Graficos({ resultado }) {
               </Funnel>
             </FunnelChart>
           </ResponsiveContainer>
-        </CartaoGrafico>
+        </CartaoGrafico>}
 
         {/*6. treemap: cada retângulo é um tipo de recurso, e o tamanho é proporcional ao gasto*/}
         {/*minimo={2}: com um retângulo só o treemap vira um bloco gigante, então pedimos pelo menos 2*/}
         <CartaoGrafico
-          titulo="Custo por tipo de recurso"
+          titulo="Custo por tipo de recurso (EffectiveCost)"
           resumo="Compara a participação dos tipos de recurso no custo total."
           info="Apresenta a proporção de gastos por tipo específico de recurso (como máquinas virtuais, bancos ou volumes). Ajuda a localizar quais tipos de recurso geram mais despesa."
           dados={tiposTreemap}
           moeda={r?.moeda}
           minimo={2}
+          semDadosTexto={["aws", "gcp"].includes(resultado.formato) ? "Este provedor não informa o tipo de recurso neste formato de arquivo." : undefined}
         >
           <ResponsiveContainer width="100%" height={360}>
             <Treemap
@@ -567,11 +599,12 @@ function Graficos({ resultado }) {
 
         {/*7. barras radiais: os 5 recursos mais caros*/}
         <CartaoGrafico
-          titulo="Top 5 recursos mais caros"
+          titulo="Top 5 recursos mais caros (EffectiveCost)"
           resumo="Destaca os cinco recursos individuais de maior custo."
           info="Lista os cinco recursos individuais com maior custo no arquivo. É útil para investigar instâncias ou recursos específicos que estão puxando a fatura para cima."
           dados={recursos}
           moeda={r?.moeda}
+          semDadosTexto={resultado.formato === "gcp" ? "Este formato de exportação não inclui o identificador do recurso." : undefined}
         >
           <ResponsiveContainer width="100%" height={320}>
             <RadialBarChart accessibilityLayer cx="28%" cy="50%" innerRadius="20%" outerRadius="85%" barSize={12} data={recursos}>
@@ -631,7 +664,7 @@ function Graficos({ resultado }) {
 
         {/*8. radar: gasto por valor de tag; com menos de 3 tags o radar vira uma linha reta, então exigimos 3*/}
         <CartaoGrafico
-          titulo={`Custo por tag${g.custo_por_tag ? ` (${g.custo_por_tag.chave})` : ""}`}
+          titulo={`Custo por tag (EffectiveCost)${g.custo_por_tag ? ` (${g.custo_por_tag.chave})` : ""}`}
           resumo="Distribui os custos conforme os valores da tag selecionada."
           info="Mostra a distribuição dos custos pelos valores de uma tag de alocação (como projeto, ambiente ou equipe). Ajuda no rateio de gastos e na visibilidade financeira entre áreas."
           dados={porTag}
