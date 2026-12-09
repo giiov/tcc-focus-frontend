@@ -1,7 +1,7 @@
 /* ---------- preferências ---------- */
 
+/* sem largura máxima: ocupa o mesmo espaço do cartão de perfil */
 .pref {
-  max-width: 47.5rem;
   margin-top: 2rem;
 }
 

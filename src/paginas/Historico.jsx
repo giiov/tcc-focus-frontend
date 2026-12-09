@@ -141,7 +141,7 @@ function Historico() {
 
       {!carregando && !erro && itens.length === 0 && (
         <p className="dica">
-          Nenhuma conversão ainda. Envie um CSV na página Início e ela aparece aqui.
+          Nenhuma conversão ainda. Envie um arquivo .csv, .parquet, .xlsx ou .json na página Início e ele aparece aqui.
         </p>
       )}
 

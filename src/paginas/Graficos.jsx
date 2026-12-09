@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { Info } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -116,27 +117,52 @@ function encurtarNomeRecurso(nome) {
 //cartão padrão de gráfico: se não houver dados suficientes, mostra um aviso em vez de um gráfico vazio
 //"minimo" é quantos pontos o gráfico precisa para fazer sentido (área precisa de 2 dias, radar de 3 tags)
 function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe = "", semDadosTexto, children }) {
-  const [tabelaAberta, setTabelaAberta] = useState(false);
+  const [infoAberta, setInfoAberta] = useState(false);
   const { preferencias } = usePreferencias();
-  const detalhesAbertos = preferencias.graficosAcessiveis || tabelaAberta;
+  const infoVisivel = Boolean(info && (infoAberta || preferencias.graficosAcessiveis));
   const tituloId = useId();
   const resumoId = useId();
-  const descricaoId = useId();
-  const detalhesId = useId();
+  const infoId = useId();
   const descricaoAcessivel = [
     resumoId,
-    detalhesAbertos && info ? descricaoId : null,
+    infoVisivel ? infoId : null,
   ].filter(Boolean).join(" ");
+
+  function aoPressionarTecla(evento) {
+    if (evento.key === "Escape" && infoAberta) {
+      setInfoAberta(false);
+    }
+  }
 
   return (
     <section
       className={`cartao-vidro ${classe}`}
       aria-labelledby={tituloId}
       aria-describedby={descricaoAcessivel}
+      onKeyDown={aoPressionarTecla}
     >
       <div className="grafico__cabecalho">
         <h2 id={tituloId}>{titulo}</h2>
+        {info && (
+          <button
+            type="button"
+            className="grafico__info-botao"
+            aria-expanded={infoVisivel}
+            aria-controls={infoId}
+            aria-label={`O que mostra o gráfico ${titulo}`}
+            title="O que mostra este gráfico?"
+            onClick={() => setInfoAberta((aberta) => !aberta)}
+          >
+            <Info size={15} aria-hidden="true" />
+          </button>
+        )}
       </div>
+
+      {infoVisivel && (
+        <p id={infoId} className="grafico__info-painel">
+          {info}
+        </p>
+      )}
 
       <p id={resumoId} className="grafico__resumo">
         {resumo}
@@ -157,54 +183,27 @@ function CartaoGrafico({ titulo, resumo, info, dados, moeda, minimo = 1, classe 
         </p>
       )}
 
-      {!preferencias.graficosAcessiveis && (
-        <button
-          type="button"
-          className="grafico__tabela-botao"
-          aria-expanded={detalhesAbertos}
-          aria-controls={detalhesId}
-          onClick={() => setTabelaAberta((aberta) => !aberta)}
-        >
-          {detalhesAbertos
-            ? "Ocultar descrição e tabela"
-            : dados.length >= minimo
-              ? "Exibir descrição detalhada e tabela"
-              : "Exibir descrição detalhada"}
-        </button>
-      )}
-
-      <div
-        id={detalhesId}
-        className="grafico__detalhes"
-        hidden={!detalhesAbertos}
-      >
-        {info && (
-          <p id={descricaoId} className="grafico__info-painel">
-            {info}
-          </p>
-        )}
-        {dados.length >= minimo && (
-          <div className="tabela-grafico__rolagem">
-            <table className="tabela">
-              <caption>{titulo}: dados do gráfico</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Categoria</th>
-                  <th scope="col">Valor</th>
+      {preferencias.graficosAcessiveis && dados.length >= minimo && (
+        <div className="tabela-grafico__rolagem">
+          <table className="tabela">
+            <caption>{titulo}: dados do gráfico</caption>
+            <thead>
+              <tr>
+                <th scope="col">Categoria</th>
+                <th scope="col">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dados.map((item, i) => (
+                <tr key={i}>
+                  <td>{item.nomeCompleto || item.nome || item.name}</td>
+                  <td>{formatar(item.valor, moeda)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {dados.map((item, i) => (
-                  <tr key={i}>
-                    <td>{item.nomeCompleto || item.nome || item.name}</td>
-                    <td>{formatar(item.valor, moeda)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }

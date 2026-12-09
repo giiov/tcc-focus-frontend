@@ -290,6 +290,17 @@
   font-size: 0.85rem;
 }
 
+.ada__limpar-historico {
+  margin-top: -0.5rem;
+  border-color: var(--cor-erro);
+  background: rgba(255, 107, 138, 0.08);
+  color: var(--cor-erro);
+}
+
+.ada__nova-larga.ada__limpar-historico:hover:not(:disabled) {
+  background: rgba(255, 107, 138, 0.2);
+}
+
 .ada__nova:hover:not(:disabled),
 .ada__nova-larga:hover:not(:disabled) {
   background: rgba(152, 51, 175, 0.65);

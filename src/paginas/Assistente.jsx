@@ -29,9 +29,45 @@ const SUGESTOES_ARQUIVO = [
   "Há créditos ou descontos neste arquivo?",
 ];
 
+// Usa sempre a voz feminina pt-BR preferida do projeto quando o navegador a
+// disponibilizar. A lista de vozes depende do sistema operacional e do navegador.
+function escolherVozAda() {
+  const vozes = window.speechSynthesis.getVoices();
+  const vozesPtBr = vozes.filter((voz) => voz.lang?.toLowerCase() === "pt-br");
+  const preferidas = ["francisca", "maria", "thalita", "luciana", "camila", "fernanda"];
+
+  for (const nome of preferidas) {
+    const voz = vozesPtBr.find((item) => item.name.toLowerCase().includes(nome));
+    if (voz) return voz;
+  }
+
+  // Se o sistema não tiver uma das vozes conhecidas acima, usa uma voz brasileira.
+  return vozesPtBr[0] || vozes.find((voz) => voz.lang?.toLowerCase().startsWith("pt")) || null;
+}
+
 function Assistente() {
+  const [modoConversacao, setModoConversacao] = useState(false);
+  const [estadoVoz, setEstadoVoz] = useState("parado");
+
+  const reconhecimentoRef = useRef(null);
+  const audioAdaRef = useRef(null);
+  // O reconhecimento de voz conserva callbacks antigos entre uma fala e outra.
+  // Esta ref mantém o ID atual acessível mesmo para esses callbacks.
+  const conversaIdRef = useRef(null);
+  const modoConversacaoRef = useRef(false);
+  const processandoVozRef = useRef(false);
+  const temporizadorVozRef = useRef(null);
+
+
   // mensagens exibidas na conversa atual
   const [mensagens, setMensagens] = useState([]);
+  // Mantém as mensagens atuais acessíveis aos callbacks antigos do microfone.
+  const mensagensRef = useRef([]);
+
+  function atualizarMensagens(novasMensagens) {
+    mensagensRef.current = novasMensagens;
+    setMensagens(novasMensagens);
+  }
 
   // id da conversa selecionada
   const [conversaId, setConversaId] = useState(null);
@@ -87,9 +123,20 @@ function Assistente() {
     }
   }, []);
 
+  useEffect(() => () => {
+    modoConversacaoRef.current = false;
+    window.clearTimeout(temporizadorVozRef.current);
+    reconhecimentoRef.current?.stop();
+    // Para a fala do navegador quando a pessoa sai da tela.
+    audioAdaRef.current?.onend?.();
+    window.speechSynthesis?.cancel();
+    audioAdaRef.current = null;
+  }, []);
+
   // carrega a lista quando a página é aberta
   useEffect(() => {
-    carregarConversas();
+    const temporizador = window.setTimeout(carregarConversas, 0);
+    return () => window.clearTimeout(temporizador);
   }, [carregarConversas]);
 
   // abre a conversa criada pelo Histórico e limpa o state, para um F5 não reabri-la
@@ -140,8 +187,9 @@ function Assistente() {
       setCarregandoHistorico(false);
 
       // seleciona a conversa recém-criada
+      conversaIdRef.current = criada.id;
       setConversaId(criada.id);
-      setMensagens([]);
+      atualizarMensagens([]);
       setTexto("");
       setEditandoId(null);
     } catch (error) {
@@ -159,8 +207,9 @@ function Assistente() {
     // identifica esta requisição
     const requisicao = ++historicoRequisicaoRef.current;
 
+    conversaIdRef.current = conversa.id;
     setConversaId(conversa.id);
-    setMensagens([]);
+    atualizarMensagens([]);
     setTexto("");
     setErro("");
     setEditandoId(null);
@@ -183,7 +232,7 @@ function Assistente() {
       }
 
       // organiza as mensagens para exibição
-      setMensagens(
+      atualizarMensagens(
         historico.map((mensagem) => ({
           role: mensagem.role,
           content: mensagem.content,
@@ -275,8 +324,9 @@ function Assistente() {
         historicoRequisicaoRef.current += 1;
         setCarregandoHistorico(false);
 
+        conversaIdRef.current = null;
         setConversaId(null);
-        setMensagens([]);
+        atualizarMensagens([]);
         setTexto("");
         setErro("");
       }
@@ -292,15 +342,51 @@ function Assistente() {
     }
   }
 
+  // apaga todas as conversas da conta e limpa a conversa que está aberta
+  async function apagarHistoricoConversas() {
+    if (operacaoId || carregando || carregandoHistorico || criando || !conversas.length) return;
+
+    const confirmou = window.confirm(
+      `Deseja apagar todo o histórico de conversas (${conversas.length})? Esta ação não pode ser desfeita.`
+    );
+
+    if (!confirmou) return;
+
+    setOperacaoId("todas");
+    setErroLista("");
+    encerrarConversacao();
+
+    try {
+      await chamarApi("/conversas", { method: "DELETE" });
+
+      historicoRequisicaoRef.current += 1;
+      setCarregandoHistorico(false);
+      conversaIdRef.current = null;
+      setConversaId(null);
+      atualizarMensagens([]);
+      setConversas([]);
+      setTexto("");
+      setErro("");
+      setEditandoId(null);
+    } catch (error) {
+      console.error("Erro ao apagar o histórico de conversas:", error);
+      setErroLista(error.message || "Não foi possível apagar o histórico de conversas.");
+    } finally {
+      setOperacaoId(null);
+    }
+  }
+
   // envia uma mensagem para a conversa atual
-  async function perguntar(pergunta) {
+  async function perguntar(pergunta, { porVoz = false } = {}) {
     const conteudo = pergunta.trim();
 
     if (!conteudo || carregando || carregandoHistorico) return;
 
-    const anteriores = mensagens;
+    // Os callbacks de voz podem ter sido criados antes da última resposta.
+    // Leia sempre o histórico mais recente pela ref para não apagar mensagens.
+    const anteriores = mensagensRef.current;
 
-    setMensagens([
+    atualizarMensagens([
       ...anteriores,
       { role: "user", content: conteudo },
     ]);
@@ -310,13 +396,15 @@ function Assistente() {
     setCarregando(true);
 
     function falhar(mensagemErro) {
-      setMensagens(anteriores);
-      setTexto(conteudo);
+      atualizarMensagens(anteriores);
+      if (!porVoz) setTexto(conteudo);
       setErro(mensagemErro);
     }
 
     try {
-      let idAtual = conversaId;
+      // Use a ref para evitar que callbacks antigos do microfone leiam um ID
+      // vazio e criem uma conversa nova a cada fala.
+      let idAtual = conversaIdRef.current;
 
       // cria uma conversa se nenhuma estiver selecionada
       if (!idAtual) {
@@ -325,6 +413,7 @@ function Assistente() {
         });
 
         idAtual = criada.id;
+        conversaIdRef.current = idAtual;
         setConversaId(idAtual);
         setConversas((lista) => [criada, ...lista]);
       }
@@ -347,16 +436,173 @@ function Assistente() {
         content: mensagem.content,
       }));
 
-      setMensagens([...anteriores, ...mensagensRecebidas]);
+      atualizarMensagens([...anteriores, ...mensagensRecebidas]);
+      const respostaAda =
+        mensagensRecebidas.find((mensagem) => mensagem.role === "assistant")?.content ?? "";
 
       // atualiza os títulos e a ordem da lista após a mensagem
       await carregarConversas();
+      return respostaAda;
     } catch (error) {
       console.error("Erro ao conversar com a Ada:", error);
       falhar(error.message || "A Ada não conseguiu responder agora.");
+      return null;
     } finally {
       setCarregando(false);
     }
+  }
+
+  async function falarResposta(texto) {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        throw new Error("Este navegador não oferece leitura de voz.");
+      }
+
+      // Alguns navegadores só carregam as vozes logo após abrir a página.
+      let voz = escolherVozAda();
+      if (!voz) {
+        await new Promise((resolver) => {
+          const temporizador = window.setTimeout(resolver, 800);
+          window.speechSynthesis.addEventListener("voiceschanged", () => {
+            window.clearTimeout(temporizador);
+            resolver();
+          }, { once: true });
+        });
+        voz = escolherVozAda();
+      }
+
+      if (!modoConversacaoRef.current) return;
+
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      fala.rate = 0.95;
+      if (voz) fala.voice = voz;
+      audioAdaRef.current = fala;
+      setEstadoVoz("Ada falando");
+
+      // Quando o navegador termina de falar, o modo de conversação volta a ouvir.
+      await new Promise((resolver, rejeitar) => {
+        fala.onend = resolver;
+        fala.onerror = () => rejeitar(new Error("O navegador não conseguiu falar a resposta."));
+        window.speechSynthesis.speak(fala);
+      });
+    } catch (error) {
+      setErro(error.message || "Não foi possível reproduzir a resposta da Ada.");
+    } finally {
+      audioAdaRef.current = null;
+    }
+  }
+
+  async function processarFalaReconhecida(textoFalado) {
+    const conteudo = textoFalado.trim();
+
+    if (!conteudo || !modoConversacaoRef.current) {
+      processandoVozRef.current = false;
+      return;
+    }
+
+    setEstadoVoz("Enviando pergunta");
+
+    try {
+      const resposta = await perguntar(conteudo, { porVoz: true });
+
+      if (resposta && modoConversacaoRef.current) {
+        await falarResposta(resposta);
+      }
+    } finally {
+      processandoVozRef.current = false;
+
+      if (modoConversacaoRef.current) {
+        setEstadoVoz("Ouvindo");
+        temporizadorVozRef.current = window.setTimeout(iniciarReconhecimento, 400);
+      }
+    }
+  }
+
+  function iniciarReconhecimento() {
+    if (!modoConversacaoRef.current || processandoVozRef.current) return;
+
+    const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Reconhecimento) {
+      setErro("Este navegador não oferece reconhecimento de voz. Você ainda pode conversar por texto.");
+      encerrarConversacao();
+      return;
+    }
+
+    const reconhecimento = new Reconhecimento();
+    reconhecimento.lang = "pt-BR";
+    reconhecimento.continuous = false;
+    reconhecimento.interimResults = false;
+    reconhecimentoRef.current = reconhecimento;
+
+    reconhecimento.onstart = () => setEstadoVoz("Ouvindo");
+
+    reconhecimento.onresult = (evento) => {
+      const resultado = evento.results[evento.resultIndex];
+      if (!resultado?.isFinal || processandoVozRef.current) return;
+
+      const textoFalado = resultado[0]?.transcript?.trim();
+      if (!textoFalado) return;
+
+      processandoVozRef.current = true;
+      setEstadoVoz("Processando");
+      reconhecimento.stop();
+      void processarFalaReconhecida(textoFalado);
+    };
+
+    reconhecimento.onerror = (evento) => {
+      if (!modoConversacaoRef.current || evento.error === "aborted") return;
+      if (evento.error === "no-speech") return;
+
+      setErro(`Erro no reconhecimento de voz: ${evento.error}. Você pode continuar pelo chat por texto.`);
+      encerrarConversacao();
+    };
+
+    reconhecimento.onend = () => {
+      reconhecimentoRef.current = null;
+      if (modoConversacaoRef.current && !processandoVozRef.current) {
+        temporizadorVozRef.current = window.setTimeout(iniciarReconhecimento, 400);
+      }
+    };
+
+    try {
+      reconhecimento.start();
+    } catch {
+      if (modoConversacaoRef.current && !processandoVozRef.current) {
+        temporizadorVozRef.current = window.setTimeout(iniciarReconhecimento, 600);
+      }
+    }
+  }
+
+  function iniciarConversacao() {
+    const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Reconhecimento) {
+      setErro("Este navegador não oferece reconhecimento de voz. Você ainda pode conversar por texto.");
+      return;
+    }
+
+    setErro("");
+    modoConversacaoRef.current = true;
+    setModoConversacao(true);
+    setEstadoVoz("Ouvindo");
+    iniciarReconhecimento();
+  }
+
+  function encerrarConversacao() {
+    modoConversacaoRef.current = false;
+    processandoVozRef.current = false;
+    setModoConversacao(false);
+    setEstadoVoz("parado");
+
+    window.clearTimeout(temporizadorVozRef.current);
+    reconhecimentoRef.current?.stop();
+    reconhecimentoRef.current = null;
+    // Interrompe a fala da Ada e libera a espera pela síntese do navegador.
+    audioAdaRef.current?.onend?.();
+    window.speechSynthesis?.cancel();
+    audioAdaRef.current = null;
   }
 
   // a conversa aberta tem um arquivo vinculado?
@@ -413,6 +659,16 @@ function Assistente() {
           >
             <Plus size={17} aria-hidden="true" />
             Nova conversa
+          </button>
+
+          <button
+            type="button"
+            className="ada__nova-larga ada__limpar-historico"
+            onClick={apagarHistoricoConversas}
+            disabled={!conversas.length || Boolean(operacaoId) || carregando || carregandoHistorico || criando}
+          >
+            <Trash2 size={16} aria-hidden="true" />
+            Limpar histórico
           </button>
 
           {erroLista && (
@@ -547,7 +803,7 @@ function Assistente() {
           <div
             className="cartao-vidro ada__conversa"
             ref={conversaRef}
-            aria-live="polite"
+            aria-live={modoConversacao ? "off" : "polite"}
             aria-busy={carregando || carregandoHistorico}
           >
             {carregandoHistorico && (
@@ -617,10 +873,27 @@ function Assistente() {
           </div>
 
           {erro && (
-            <p className="erro" role="alert">
+            <p
+              className="erro"
+              role={modoConversacao ? undefined : "alert"}
+            >
               {erro}
             </p>
           )}
+
+          <div className="ada__controles-voz">
+            <button
+              type="button"
+              className="botao"
+              aria-pressed={modoConversacao}
+              disabled={!modoConversacao && carregandoHistorico}
+              onClick={modoConversacao ? encerrarConversacao : iniciarConversacao}
+            >
+              {modoConversacao ? "Encerrar conversação" : "Iniciar conversação"}
+            </button>
+
+            {modoConversacao && <p className="dica">{estadoVoz}</p>}
+          </div>
 
           <form className="ada__form" onSubmit={aoEnviar}>
             <textarea
