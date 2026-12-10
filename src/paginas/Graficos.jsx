@@ -26,6 +26,7 @@ import {
   YAxis,
 } from "recharts";
 import { usePreferencias } from "../contexto/PreferenciasContext";
+import { Link } from "react-router-dom";
 
 //cores do tema, usadas em ordem nos gráficos que têm várias fatias ou barras
 const PALETA = [
@@ -304,7 +305,11 @@ function Graficos({ resultado }) {
     return (
       <section>
         <h1 className="pagina__titulo">Gráficos</h1>
-        <p className="dica">Envie um arquivo na aba Início primeiro.</p>
+        <div className="cartao-vidro">
+          <p className="dica">
+            Nenhum arquivo convertido ainda. <Link to="/app">Envie um arquivo na aba Início</Link>.
+          </p>
+        </div>
       </section>
     );
   }

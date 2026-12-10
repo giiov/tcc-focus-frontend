@@ -236,7 +236,7 @@ function Inicio({ resultado, setResultado }) {
             <Upload size={20} aria-hidden="true" />
           </span>
           <span className="inicio__zona-texto">
-            <strong>Escolher arquivo</strong> ou arraste até aqui
+            <strong>Escolha um arquivo</strong> ou arraste até aqui
           </span>
           <span className="dica">Arquivos .csv, .parquet, .xlsx ou .json de até {LIMITE_MB} MB</span>
         </label>
