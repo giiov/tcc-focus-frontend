@@ -11,6 +11,7 @@ import LandingPage from "./paginas/LandingPage";
 import Login from "./paginas/Login";
 import Perfil from "./paginas/Perfil";
 import Sobre from "./paginas/Sobre";
+import RedefinirSenha from "./paginas/RedefinirSenha";
 
 function App() {
   const [resultado, setResultado] = useState(null);
@@ -20,6 +21,7 @@ function App() {
       {/* A landing continua pública e é sempre a página inicial do site. */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/redefinir-senha" element={<RedefinirSenha />} />
 
       {/* As páginas de trabalho continuam protegidas e compartilham o layout. */}
       <Route element={<RotaProtegida />}>

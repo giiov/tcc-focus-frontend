@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import FundoQuadrados from "../componentes/FundoQuadrados";
 import Logo from "../componentes/Logo";
 import logoNuvem from "../assets/logo-nuvem.png";
@@ -34,15 +35,15 @@ function Login() {
   const { usuario, carregando } = useAuth();
 
   const criando = modo === "criar";
+  const recuperando = modo === "recuperar";
 
   useEffect(() => {
-    document.title = criando
-      ? "Criar conta | FOCUS Multi-Cloud"
-      : "Entrar | FOCUS Multi-Cloud";
-  }, [criando]);
+    const titulos = { entrar: "Entrar", criar: "Criar conta", recuperar: "Recuperar senha" };
+    document.title = `${titulos[modo]} | FOCUS Multi-Cloud`;
+  }, [modo]);
 
-  function alternarModo() {
-    setModo(criando ? "entrar" : "criar");
+  function trocarModo(novoModo) {
+    setModo(novoModo);
     //mensagens do modo anterior não fazem sentido no novo
     setErro("");
     setAviso("");
@@ -57,7 +58,20 @@ function Login() {
     setAviso("");
 
     try {
-      if (criando) {
+      if (recuperando) {
+        //origin vale tanto no localhost quanto no deploy
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: `${window.location.origin}/redefinir-senha`,
+        });
+
+        if (error) {
+          setErro(traduzirErro(error));
+          return;
+        }
+
+        //não confirma se a conta existe
+        setAviso("Se houver uma conta com esse e-mail, você receberá um link para criar uma nova senha.");
+      } else if (criando) {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password: senha,
@@ -83,12 +97,10 @@ function Login() {
           return;
         }
       }
-      //não há navegar() aqui: quando o login dá certo, o contexto recebe a sessão e o
-      //"if (usuario)" lá embaixo redireciona sozinho
+      //quando o login dá certo, o "if (usuario)" lá embaixo redireciona sozinho
     } catch {
       setErro("Não consegui falar com o servidor. Verifique sua conexão.");
     } finally {
-      //o finally roda mesmo quando há return dentro do try
       setEnviando(false);
     }
   }
@@ -113,9 +125,13 @@ function Login() {
 
         <section className="login__lado">
           <div className="login__cartao">
+            <Link to="/" className="login__voltar">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Voltar à página inicial
+            </Link>
             <Logo />
 
-            <h1>{criando ? "Criar conta" : "Entrar"}</h1>
+            <h1>{recuperando ? "Recuperar senha" : criando ? "Criar conta" : "Entrar"}</h1>
 
             <form onSubmit={enviar} className="login__form">
               <div className="campo">
@@ -131,24 +147,25 @@ function Login() {
                 />
               </div>
 
-              <div className="campo">
-                <label htmlFor="senha">Senha</label>
-                {/*o autoComplete diz ao navegador se deve sugerir a senha salva ou gerar uma nova*/}
-                <input
-                  id="senha"
-                  type="password"
-                  value={senha}
-                  onChange={(evento) => setSenha(evento.target.value)}
-                  autoComplete={criando ? "new-password" : "current-password"}
-                  minLength={criando ? 6 : undefined}
-                  placeholder="••••••••"
-                  required
-                />
-              </div>
+              {!recuperando && (
+                <div className="campo">
+                  <label htmlFor="senha">Senha</label>
+                  <input
+                    id="senha"
+                    type="password"
+                    value={senha}
+                    onChange={(evento) => setSenha(evento.target.value)}
+                    autoComplete={criando ? "new-password" : "current-password"}
+                    minLength={criando ? 6 : undefined}
+                    placeholder="••••••••"
+                    required
+                  />
+                </div>
+              )}
 
-              {!criando && (
+              {modo === "entrar" && (
                 <p className="dica login__senha-esquecida">
-                  <button type="button" className="login__alternar">
+                  <button type="button" className="login__alternar" onClick={() => trocarModo("recuperar")}>
                     Esqueceu a senha?
                   </button>
                 </p>
@@ -166,14 +183,18 @@ function Login() {
               )}
 
               <button type="submit" className="botao" disabled={enviando}>
-                {enviando ? "Aguarde..." : criando ? "Criar conta" : "Entrar"}
+                {enviando ? "Aguarde..." : recuperando ? "Enviar link" : criando ? "Criar conta" : "Entrar"}
               </button>
             </form>
 
             <p className="dica">
-              {criando ? "Já tem conta? " : "Ainda não tem conta? "}
-              <button type="button" className="login__alternar" onClick={alternarModo}>
-                {criando ? "Entrar" : "Criar conta"}
+              {modo === "entrar" ? "Ainda não tem conta? " : recuperando ? "Lembrou a senha? " : "Já tem conta? "}
+              <button
+                type="button"
+                className="login__alternar"
+                onClick={() => trocarModo(modo === "entrar" ? "criar" : "entrar")}
+              >
+                {modo === "entrar" ? "Criar conta" : "Entrar"}
               </button>
             </p>
           </div>

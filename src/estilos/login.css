@@ -110,12 +110,10 @@
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
-    rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
-    rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(var(--vidro-rgb), calc(0.09 * var(--vidro-forca))) 0%,
+      rgba(var(--vidro-rgb), calc(0.015 * var(--vidro-forca))) 45%,
+      rgba(var(--vidro-rgb), calc(0.05 * var(--vidro-forca))) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   border: 1px solid rgba(var(--vidro-rgb), calc(0.14 * var(--vidro-forca)));
@@ -222,6 +220,21 @@
   margin: 0;
 }
 
+.login__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.login__voltar:hover {
+  color: var(--cor-destaque);
+}
+
 /* no celular/tablet centraliza tudo */
 @media (max-width: 880px) {
   .login__container {
@@ -234,4 +247,3 @@
     display: none;
   }
 }
-

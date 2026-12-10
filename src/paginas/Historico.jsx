@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { MessageCircle, Trash2 } from "lucide-react";
 import { chamarApi } from "../lib/api";
 
@@ -140,9 +140,11 @@ function Historico() {
       )}
 
       {!carregando && !erro && itens.length === 0 && (
-        <p className="dica">
-          Nenhuma conversão ainda. Envie um arquivo .csv, .parquet, .xlsx ou .json na página Início e ele aparece aqui.
-        </p>
+        <div className="cartao-vidro">
+          <p className="dica">
+            Nenhum arquivo convertido ainda. <Link to="/app">Envie um arquivo na aba Início</Link>.
+          </p>
+        </div>
       )}
 
       {itens.length > 0 && (

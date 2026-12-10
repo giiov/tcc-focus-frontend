@@ -22,7 +22,9 @@ export async function chamarApi(caminho, opcoes = {}) {
     throw new ErroApi("Faça login para continuar.", 401);
   }
 
-  const { json, ...resto } = opcoes;
+  // Respostas JSON seguem como padrão; downloads podem retornar Blob sem converter
+  // os bytes do CSV em texto ou tentar interpretar o arquivo como JSON.
+  const { json, responseType = "json", ...resto } = opcoes;
   const cabecalhos = { ...resto.headers, Authorization: `Bearer ${token}` };
 
   //com "json" a função monta o corpo e o cabeçalho; com FormData (upload) o navegador
@@ -40,11 +42,24 @@ export async function chamarApi(caminho, opcoes = {}) {
   }
 
   //o 204 (apagar) não tem corpo
-  const corpo = resposta.status === 204 ? null : await resposta.json().catch(() => null);
+  const corpo = resposta.status === 204
+    ? null
+    : responseType === "blob"
+      ? await resposta.blob()
+      : await resposta.json().catch(() => null);
 
   if (!resposta.ok) {
+    let corpoErro = corpo;
+    if (corpo instanceof Blob) {
+      try {
+        corpoErro = JSON.parse(await corpo.text());
+      } catch {
+        corpoErro = null;
+      }
+    }
+
     const mensagem =
-      typeof corpo?.detail === "string" ? corpo.detail : "Não foi possível concluir a operação.";
+      typeof corpoErro?.detail === "string" ? corpoErro.detail : "Não foi possível concluir a operação.";
     throw new ErroApi(mensagem, resposta.status);
   }
 

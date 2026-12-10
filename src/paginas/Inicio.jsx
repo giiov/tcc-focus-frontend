@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChartColumn, Check, CircleCheck, FileSpreadsheet, Table, Upload, X } from "lucide-react";
 import { chamarApi } from "../lib/api";
 
-//limite do plano grátis do supabase storage (50 MB por arquivo)
+// Mantém a validação rápida do navegador igual ao limite aplicado pelo backend.
 //validar aqui avisa o usuário na hora, sem esperar o envio falhar lá na frente
-const LIMITE_MB = 50;
+const LIMITE_MB = 10;
 const EXTENSOES_ACEITAS = [".csv", ".parquet", ".xlsx", ".json"];
 
 //os formatos de cada provedor que o back reconhece; viram "chips" em vez de uma frase longa
@@ -236,7 +236,7 @@ function Inicio({ resultado, setResultado }) {
             <Upload size={20} aria-hidden="true" />
           </span>
           <span className="inicio__zona-texto">
-            <strong>Escolher arquivo</strong> ou arraste até aqui
+            <strong>Escolha um arquivo</strong> ou arraste até aqui
           </span>
           <span className="dica">Arquivos .csv, .parquet, .xlsx ou .json de até {LIMITE_MB} MB</span>
         </label>
