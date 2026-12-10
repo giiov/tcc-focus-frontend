@@ -23,10 +23,10 @@ Todas as páginas, exceto o login, exigem que o usuário esteja autenticado.
 | Página | O que faz |
 |---|---|
 | **Login** | Cadastro e entrada com e-mail e senha. |
-| **Início** | Envio do CSV (até 50 MB) e acompanhamento da conversão. |
-| **Dados** | Tabela com a amostra dos dados convertidos (primeiras 100 linhas) e botão para baixar essa amostra em CSV. |
+| **Início** | Envio de arquivos CSV, Parquet, XLSX e JSON (até 10 MB) e acompanhamento da conversão. |
+| **Dados** | Tabela FOCUS paginada e botão para baixar o CSV completo. |
 | **Gráficos** | Indicadores de custo calculados sobre o arquivo inteiro. |
-| **Histórico** | Conversões anteriores. Em desenvolvimento, ainda não está ligado ao banco. |
+| **Histórico** | Conversões guardadas, com acesso à tabela FOCUS completa e conversa com a Ada. |
 | **Assistente** | Chat com a Ada, com várias conversas que podem ser renomeadas e apagadas. |
 | **Perfil** | Cargo e provedores usados, que a Ada considera ao responder. |
 | **Sobre** | Apresentação do projeto, do padrão FOCUS e da equipe. |
@@ -95,10 +95,10 @@ tcc-focus-frontend/
 
 ## ✦ Escopo e limitações atuais
 
-- A entrada de dados é feita por arquivos **CSV**, com limite de 50 MB.
-- A tabela e o CSV baixado na página Dados contêm só a amostra das primeiras 100 linhas. Os gráficos usam o arquivo inteiro.
-- O resultado da conversão fica apenas na sessão do navegador: ao recarregar a página, é preciso enviar o arquivo de novo.
-- O Histórico ainda não está conectado ao banco.
+- A entrada aceita CSV, Parquet, XLSX e JSON, com limite de 10 MB por arquivo.
+- A página Dados busca até 50 linhas por vez; o download transmite o CSV FOCUS completo.
+- A tabela completa e o download ficam disponiveis somente para a conversao atual na tela.
+- O Histórico permite consultar conversões anteriores e reabrir os dados guardados.
 - A Ada não analisa o arquivo enviado nem os dados processados.
 
 ---

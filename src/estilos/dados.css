@@ -9,6 +9,14 @@
   flex-wrap: wrap;
 }
 
+.dados__paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
 /* versão menor do botão padrão, com o ícone ao lado do texto */
 .botao--pequeno {
   display: inline-flex;
