@@ -21,7 +21,7 @@ function Dados({ resultado }) {
   const [estadoPagina, setEstadoPagina] = useState({ conversaoId, pagina: 1 });
   const pagina = estadoPagina.conversaoId === conversaoId ? estadoPagina.pagina : 1;
   const [dadosCarregados, setDadosCarregados] = useState(null);
-  const dadosPagina = dadosCarregados?.conversaoId === conversaoId
+  const dadosPagina = dadosCarregados && dadosCarregados.conversaoId === conversaoId
     ? dadosCarregados.resposta
     : null;
   const [carregando, setCarregando] = useState(false);
