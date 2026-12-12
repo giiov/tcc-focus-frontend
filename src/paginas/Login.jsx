@@ -119,7 +119,7 @@ function Login() {
           <img src={logoNuvem} alt="" className="login__nuvem" />
           <h2 className="login__chamada">Todos os custos de nuvem em um único formato</h2>
           <p className="login__apoio">
-            Envie o CSV da AWS, Azure, GCP ou Oracle, converta para o padrão FOCUS e analise tudo em um só lugar.
+            Envie um arquivo da AWS, Azure, GCP ou Oracle, converta para o padrão FOCUS e analise tudo em um só lugar.
           </p>
         </section>
 
