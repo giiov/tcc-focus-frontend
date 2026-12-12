@@ -14,8 +14,8 @@ const PASSOS = [
   },
   {
     passo: "2",
-    titulo: "Enviar CSV",
-    descricao: "Envie um arquivo CSV de faturamento de qualquer nuvem suportada.",
+    titulo: "Enviar Arquivo",
+    descricao: "Envie um arquivo de faturamento de qualquer nuvem suportada.",
   },
   {
     passo: "3",
