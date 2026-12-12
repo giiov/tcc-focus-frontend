@@ -23,7 +23,7 @@ function LandingPage() {
           <h1>Seus custos de nuvem, <em>em um só formato.</em></h1>
           <p className="landing__descricao">
             Compare gastos entre provedores sem perder tempo traduzindo relatórios diferentes.
-            Envie seu CSV e explore os dados no padrão aberto FOCUS.
+            Envie seu arquivo e explore os dados no padrão aberto FOCUS.
           </p>
           <div className="landing__acoes">
             <Link to="/app" className="landing__botao">Começar agora <ArrowRight size={17} aria-hidden="true" /></Link>
@@ -63,7 +63,7 @@ function LandingPage() {
               </div>
             </div>
           </div>
-          <div className="landing__nota" aria-hidden="true"><span className="landing__nota-icone"><FileUp size={17} /></span><span><strong>Do CSV à análise</strong><small>Em poucos passos</small></span><Check className="landing__nota-check" size={17} /></div>
+          <div className="landing__nota" aria-hidden="true"><span className="landing__nota-icone"><FileUp size={17} /></span><span><strong>Do arquivo à análise</strong><small>Em poucos passos</small></span><Check className="landing__nota-check" size={17} /></div>
         </div>
       </section>
 
@@ -73,7 +73,7 @@ function LandingPage() {
       </section>
 
       <section className="landing__recursos" id="recursos" aria-label="Etapas de uso">
-        <article className="landing__recurso"><span className="landing__recurso-numero">01</span><div className="landing__recurso-icone" aria-hidden="true"><FileUp size={19} /></div><h3>Envie seu arquivo</h3><p>Comece com um CSV de custos exportado do seu provedor de nuvem.</p></article>
+        <article className="landing__recurso"><span className="landing__recurso-numero">01</span><div className="landing__recurso-icone" aria-hidden="true"><FileUp size={19} /></div><h3>Envie seu arquivo</h3><p>Comece com um arquivo de custos exportado do seu provedor de nuvem.</p></article>
         <article className="landing__recurso"><span className="landing__recurso-numero">02</span><div className="landing__recurso-icone" aria-hidden="true"><Cloud size={19} /></div><h3>Padronize os dados</h3><p>Os campos são organizados no padrão FOCUS para facilitar comparações.</p></article>
         <article className="landing__recurso"><span className="landing__recurso-numero">03</span><div className="landing__recurso-icone" aria-hidden="true"><Table2 size={19} /></div><h3>Explore os resultados</h3><p>Consulte os dados em tabelas e gráficos, em um só espaço de trabalho.</p></article>
       </section>
